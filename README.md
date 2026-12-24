@@ -2,6 +2,19 @@
 
 ClaimLens extracts and classifies catalogue-grounded factual product claims from long AI answers.
 
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+  D[answers.csv + brand_facts.csv] --> L[loaders] --> A[ClaimAgent]
+  A -->|get_brand_facts| T[brand fact lookup]
+  T --> A
+  A --> V[exact span + label validation]
+  V --> O[AnswerOutcome / predictions]
+  O --> E[evaluator / metrics artifacts / DB]
+  A -.-> LF[Langfuse traces]
+```
+
 ## Summary
 
 | Run | Answers OK | Errors | Predictions | Joint F1 |
