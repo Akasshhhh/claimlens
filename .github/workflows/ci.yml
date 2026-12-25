@@ -11,6 +11,8 @@ jobs:
   offline:
     name: Offline tests, verification, and report
     runs-on: ubuntu-24.04
+    env:
+      PYTHON: python
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
