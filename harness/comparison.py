@@ -57,6 +57,7 @@ class BootstrapCI:
     resamples: int
     seed: int
     answers: int
+    method: str = "paired_numeric_mean"
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -67,6 +68,7 @@ class BootstrapCI:
             "resamples": self.resamples,
             "seed": self.seed,
             "answers": self.answers,
+            "method": self.method,
         }
 
     def __getitem__(self, key: str | int) -> Any:
@@ -181,6 +183,26 @@ def _view(value: EvaluationResult | Mapping[str, Any] | str | Path) -> _RunView:
     )
 
 
+def _joint_f1_from_counts(correct: int, predictions: int, gold: int) -> float:
+    denominator = predictions + gold
+    return (2.0 * correct / denominator) if denominator else 0.0
+
+
+def _answer_counts(score: Mapping[str, Any], *, answer_id: str, side: str) -> tuple[int, int, int]:
+    values: list[int] = []
+    for key in ("correct_labels", "predictions", "gold_claims"):
+        value = score.get(key)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise ValueError(
+                f"{side} answer {answer_id!r} has no valid integer {key}; "
+                "cannot bootstrap aggregate joint F1"
+            )
+        values.append(value)
+    if values[0] > values[1] or values[0] > values[2]:
+        raise ValueError(f"{side} answer {answer_id!r} has inconsistent metric counts")
+    return values[0], values[1], values[2]
+
+
 def paired_bootstrap_ci(
     v1: EvaluationResult | Mapping[str, Any] | str | Path | Sequence[float],
     v2: EvaluationResult | Mapping[str, Any] | str | Path | Sequence[float],
@@ -189,11 +211,16 @@ def paired_bootstrap_ci(
     confidence: float = 0.95,
     seed: int = 0,
 ) -> BootstrapCI:
-    """Compute a paired bootstrap CI for v2-v1 joint F1.
+    """Compute a paired bootstrap CI for the v2-v1 joint F1 difference.
 
-    Evaluation results are bootstrapped over their shared scheduled answer
-    IDs.  Numeric sequences are accepted as a small utility for callers that
-    already extracted paired per-answer values.
+    Report/EvaluationResult inputs are resampled by scheduled answer: each
+    replicate draws ``N`` answers with replacement and recomputes the
+    split-level micro joint F1 ``2*C/(P+G)`` on both runs before taking the
+    difference.  This keeps the bootstrap estimand identical to the reported
+    headline metric and weights answers by their claim counts.
+
+    Numeric sequences remain supported as a utility for already-paired
+    per-answer values; that path bootstraps the mean paired difference.
     """
 
     if not 0 < confidence < 1:
@@ -206,13 +233,59 @@ def paired_bootstrap_ci(
     ):
         first = _view(v1)  # type: ignore[arg-type]
         second = _view(v2)  # type: ignore[arg-type]
-        ids = tuple(sorted(set(first.scheduled_answer_ids) & set(second.scheduled_answer_ids)))
+        if first.split != second.split:
+            raise ValueError(
+                f"cannot pair bootstrap different splits: {first.split!r} and {second.split!r}"
+            )
+        first_ids = set(first.scheduled_answer_ids)
+        second_ids = set(second.scheduled_answer_ids)
+        if first_ids != second_ids:
+            raise ValueError("paired bootstrap inputs must cover the same scheduled answers")
+        ids = tuple(sorted(first_ids))
         if first.joint_f1 is None or second.joint_f1 is None:
-            return BootstrapCI(None, None, None, confidence, resamples, seed, len(ids))
+            return BootstrapCI(
+                None, None, None, confidence, resamples, seed, len(ids), "paired_answer_aggregate"
+            )
         if not ids:
-            return BootstrapCI(None, None, None, confidence, resamples, seed, 0)
-        first_values = [_numeric(first.answer_scores.get(answer_id, {}).get("joint_f1")) for answer_id in ids]
-        second_values = [_numeric(second.answer_scores.get(answer_id, {}).get("joint_f1")) for answer_id in ids]
+            return BootstrapCI(
+                None, None, None, confidence, resamples, seed, 0, "paired_answer_aggregate"
+            )
+        first_counts = [
+            _answer_counts(first.answer_scores.get(answer_id, {}), answer_id=answer_id, side="v1")
+            for answer_id in ids
+        ]
+        second_counts = [
+            _answer_counts(second.answer_scores.get(answer_id, {}), answer_id=answer_id, side="v2")
+            for answer_id in ids
+        ]
+        first_totals = tuple(sum(row[index] for row in first_counts) for index in range(3))
+        second_totals = tuple(sum(row[index] for row in second_counts) for index in range(3))
+        estimate = _joint_f1_from_counts(*second_totals) - _joint_f1_from_counts(*first_totals)
+        rng = random.Random(seed)
+        bootstrapped: list[float] = []
+        count = len(ids)
+        for _ in range(resamples):
+            picks = [rng.randrange(count) for _ in range(count)]
+            c1 = sum(first_counts[index][0] for index in picks)
+            p1 = sum(first_counts[index][1] for index in picks)
+            g1 = sum(first_counts[index][2] for index in picks)
+            c2 = sum(second_counts[index][0] for index in picks)
+            p2 = sum(second_counts[index][1] for index in picks)
+            g2 = sum(second_counts[index][2] for index in picks)
+            bootstrapped.append(
+                _joint_f1_from_counts(c2, p2, g2) - _joint_f1_from_counts(c1, p1, g1)
+            )
+        tail = (1.0 - confidence) / 2.0
+        return BootstrapCI(
+            estimate=estimate,
+            lower=_percentile(bootstrapped, tail),
+            upper=_percentile(bootstrapped, 1.0 - tail),
+            confidence=confidence,
+            resamples=resamples,
+            seed=seed,
+            answers=count,
+            method="paired_answer_aggregate",
+        )
     else:
         first_values = [_numeric(value) for value in v1]  # type: ignore[arg-type]
         second_values = [_numeric(value) for value in v2]  # type: ignore[arg-type]

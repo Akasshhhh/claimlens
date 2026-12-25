@@ -303,3 +303,93 @@ def test_missing_duplicate_and_extra_outcomes_are_rejected() -> None:
         evaluate_split("development", scheduled, [one, one, outcome("A02", [])], [])
     with pytest.raises(OutcomeValidationError, match="unexpected outcomes"):
         evaluate_split("development", [answer("A01", text)], [one, outcome("A99", [])], [])
+
+
+def test_error_outcome_attached_claims_are_never_accepted() -> None:
+    text = "Alpha is true."
+    result = evaluate_split(
+        "development",
+        [answer("A01", text)],
+        [outcome("A01", [claim("A01", text, 0, len(text))], status="error")],
+        [gold("A01", "g1", text, 0, len(text))],
+    )
+    assert result.metrics.answer_errors == 1
+    assert result.metrics.predictions == 0
+    assert result.metrics.matched_spans == 0
+    assert result.metrics.unmatched_prediction_ids == []
+    assert result.metrics.missed_ids == ["g1"]
+
+
+def test_empty_gold_on_nonempty_development_split_has_zero_not_null_quality() -> None:
+    text = "Alpha is true."
+    result = evaluate_split(
+        "development",
+        [answer("A01", text)],
+        [outcome("A01", [claim("A01", text, 0, len(text))])],
+        [],
+        labeled=True,
+    )
+    metrics = result.metrics
+    assert metrics.gold_claims == 0
+    assert metrics.predictions == 1
+    assert metrics.matched_spans == 0
+    assert metrics.extraction_precision == 0
+    assert metrics.extraction_recall == 0
+    assert metrics.extraction_f1 == 0
+    assert metrics.joint_f1 == 0
+    assert metrics.macro_f1 == 0
+    assert metrics.unmatched_prediction_ids == ["A01:0:14"]
+    assert metrics.confusion_matrix["no_gold"]["supported"] == 1
+
+
+def test_macro_f1_averages_three_labels_with_zero_for_missing_labels() -> None:
+    text = "Alpha is true."
+    result = evaluate_split(
+        "development",
+        [answer("A01", text)],
+        [outcome("A01", [claim("A01", text, 0, len(text), label="contradicted")])],
+        [gold("A01", "g1", text, 0, len(text), label="supported")],
+    )
+    supported = result.metrics.per_label["supported"]
+    contradicted = result.metrics.per_label["contradicted"]
+    unknown = result.metrics.per_label["unknown"]
+    assert (supported["tp"], supported["fp"], supported["fn"]) == (0, 0, 1)
+    assert (contradicted["tp"], contradicted["fp"], contradicted["fn"]) == (0, 1, 0)
+    assert (unknown["tp"], unknown["fp"], unknown["fn"]) == (0, 0, 0)
+    assert supported["f1"] == 0
+    assert contradicted["f1"] == 0
+    assert unknown["f1"] == 0
+    assert result.metrics.macro_f1 == 0
+
+
+def test_per_label_counts_match_independent_confusion_arithmetic() -> None:
+    text = "Alpha is true. Beta is true. Gamma is true."
+    ends = [text.index(".") + 1, text.index(".", 14) + 1, len(text)]
+    starts = [0, ends[0] + 1, ends[1] + 1]
+    gold_rows = [
+        gold("A01", "g1", text, starts[0], ends[0], label="supported"),
+        gold("A01", "g2", text, starts[1], ends[1], label="contradicted"),
+        gold("A01", "g3", text, starts[2], ends[2], label="unknown"),
+    ]
+    predictions = [
+        claim("A01", text, starts[0], ends[0], label="contradicted"),
+        claim("A01", text, starts[1], ends[1], label="contradicted"),
+    ]
+    result = evaluate_split(
+        "development", [answer("A01", text)], [outcome("A01", predictions)], gold_rows
+    )
+    per_label = result.metrics.per_label
+    assert per_label["supported"]["tp"] == 0
+    assert per_label["supported"]["fp"] == 0
+    assert per_label["supported"]["fn"] == 1
+    assert per_label["supported"]["f1"] == 0
+    assert per_label["contradicted"]["tp"] == 1
+    assert per_label["contradicted"]["fp"] == 1
+    assert per_label["contradicted"]["fn"] == 0
+    assert per_label["contradicted"]["precision"] == 0.5
+    assert per_label["contradicted"]["recall"] == 1.0
+    assert per_label["contradicted"]["f1"] == pytest.approx(2 / 3)
+    assert per_label["unknown"]["tp"] == 0
+    assert per_label["unknown"]["fp"] == 0
+    assert per_label["unknown"]["fn"] == 1
+    assert result.metrics.macro_f1 == pytest.approx((0 + 2 / 3 + 0) / 3)

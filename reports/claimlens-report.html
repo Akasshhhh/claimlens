@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimLens evaluation report</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid #d1d5db; padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; }
+th { background: #f3f4f6; }
+code { background: #f3f4f6; padding: 0.1rem 0.25rem; border-radius: 3px; }
+pre { background: #111827; color: #f9fafb; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+pre code { background: transparent; padding: 0; }
+li { margin: 0.25rem 0; }
+</style>
+</head>
+<body>
+<h1>ClaimLens evaluation report</h1>
+<p>Generated offline from the four saved artifact directories. No provider, database, or network call is made by <code>make report</code>.</p>
+<p>Source revision <code>a0020d06e0d71fbe83fd43236cdec3b33983d8b6</code> · model <code>gpt-5-mini-2025-08-07</code> · dataset <code>long-brand-answers-50-v4</code> · facts <code>speaker-catalogue-v4</code> · evaluator <code>sentence-spans-and-labels-v4</code>.</p>
+<h2>Protocol</h2>
+<p><code>G</code> = gold sentences, <code>P</code> = accepted predictions, <code>M</code> = exact span matches, <code>C</code> = exact matches with the correct label. Extraction precision = <code>M/P</code>, recall = <code>M/G</code>, F1 = <code>2M/(P+G)</code>. Joint precision = <code>C/P</code>, recall = <code>C/G</code>, F1 = <code>2C/(P+G)</code>. Coverage = <code>C/G</code>. Macro F1 is the unweighted mean of per-label F1 over supported, contradicted, and unknown. Answer errors are terminal: they emit no predictions, and all gold claims for that answer remain in <code>G</code> as misses. Check-split quality fields are <code>null</code> because the labels are not available to this offline report.</p>
+<h2>Development: official end-to-end metrics (all 40 scheduled answers)</h2>
+<table><thead><tr><th>Metric</th><th>v1</th><th>v2</th><th>Delta</th></tr></thead><tbody>
+<tr><td>Answers OK</td><td>22/40</td><td>26/40</td><td>+4</td></tr>
+<tr><td>Errors</td><td>18</td><td>14</td><td>-4</td></tr>
+<tr><td>Gold claims (G)</td><td>376</td><td>376</td><td>+0</td></tr>
+<tr><td>Predictions (P)</td><td>201</td><td>231</td><td>+30</td></tr>
+<tr><td>Exact spans (M)</td><td>201</td><td>231</td><td>+30</td></tr>
+<tr><td>Correct labels (C)</td><td>192</td><td>217</td><td>+25</td></tr>
+<tr><td>Extraction precision</td><td>1.0000</td><td>1.0000</td><td>+0.0000</td></tr>
+<tr><td>Extraction recall</td><td>0.5346</td><td>0.6144</td><td>+0.0798</td></tr>
+<tr><td>Extraction F1</td><td>0.6967</td><td>0.7611</td><td>+0.0644</td></tr>
+<tr><td>Joint precision</td><td>0.9552</td><td>0.9394</td><td>-0.0158</td></tr>
+<tr><td>Joint recall</td><td>0.5106</td><td>0.5771</td><td>+0.0665</td></tr>
+<tr><td>Joint F1 (headline)</td><td>0.6655</td><td>0.7150</td><td>+0.0495</td></tr>
+<tr><td>Coverage (C/G)</td><td>0.5106</td><td>0.5771</td><td>+0.0665</td></tr>
+<tr><td>Macro label F1</td><td>0.6656</td><td>0.7144</td><td>+0.0489</td></tr>
+</tbody></table>
+<h3>Uncertainty</h3>
+<p>Observed joint-F1 delta <code>0.049480</code>. Paired bootstrap over answers (paired_answer_aggregate): estimate <code>0.049480</code>, 95% CI [<code>-0.078667</code>, <code>0.176501</code>] from 2000 resamples over 40 answers, seed 0. The interval includes zero, so the development difference is not statistically conclusive.</p>
+<h2>Per-label development results</h2>
+<table><thead><tr><th>Label</th><th>v1 precision</th><th>v1 recall</th><th>v1 F1</th><th>v2 precision</th><th>v2 recall</th><th>v2 F1</th><th>Delta F1</th></tr></thead><tbody>
+<tr><td>supported</td><td>0.9545</td><td>0.5250</td><td>0.6774</td><td>0.9444</td><td>0.5667</td><td>0.7083</td><td>+0.0309</td></tr>
+<tr><td>contradicted</td><td>0.9242</td><td>0.5083</td><td>0.6559</td><td>0.8861</td><td>0.5833</td><td>0.7035</td><td>+0.0476</td></tr>
+<tr><td>unknown</td><td>0.9855</td><td>0.5000</td><td>0.6634</td><td>0.9875</td><td>0.5809</td><td>0.7315</td><td>+0.0681</td></tr>
+</tbody></table>
+<h2>Completion and error analysis</h2>
+<table><thead><tr><th>Run</th><th>Scheduled</th><th>OK</th><th>Errors</th><th>Error rate</th><th>Error types</th><th>Predictions</th></tr></thead><tbody>
+<tr><td>v1-development</td><td>40</td><td>22</td><td>18</td><td>45.0%</td><td>provider_timeout: 18</td><td>201</td></tr>
+<tr><td>v2-development</td><td>40</td><td>26</td><td>14</td><td>35.0%</td><td>invalid_output: 1, provider_timeout: 13</td><td>231</td></tr>
+<tr><td>v1-check</td><td>10</td><td>5</td><td>5</td><td>50.0%</td><td>provider_timeout: 5</td><td>44</td></tr>
+<tr><td>v2-check</td><td>10</td><td>9</td><td>1</td><td>10.0%</td><td>provider_timeout: 1</td><td>83</td></tr>
+</tbody></table>
+<p>Provider-attempt diagnostics from the sanitized exchange logs:</p>
+<ul>
+<li><strong>v1-development</strong>: turn 1, attempt 1: TimeoutError (8); turn 2, attempt 1: TimeoutError (22); turn 2, attempt 2: TimeoutError (18)</li>
+<li><strong>v2-development</strong>: turn 1, attempt 1: TimeoutError (5); turn 2, attempt 1: TimeoutError (21); turn 2, attempt 2: TimeoutError (13)</li>
+<li><strong>v1-check</strong>: turn 2, attempt 1: TimeoutError (7); turn 2, attempt 2: TimeoutError (5)</li>
+<li><strong>v2-check</strong>: turn 2, attempt 1: TimeoutError (2); turn 2, attempt 2: TimeoutError (1)</li>
+</ul>
+<h2>Exploratory: completed answers only</h2>
+<p>These quality metrics restrict the split to answers that completed with status <code>ok</code>. They are exploratory, not the headline protocol: the subset is selected by a post-outcome condition and differs between versions.</p>
+<table><thead><tr><th>Run</th><th>Completed answers</th><th>Gold claims (G)</th><th>Predictions (P)</th><th>Extraction P/R/F1</th><th>Joint P/R/F1</th><th>Coverage</th><th>Macro F1</th></tr></thead><tbody>
+<tr><td>v1 completed only</td><td>22/40</td><td>201</td><td>201</td><td>1.0000 / 1.0000 / 1.0000</td><td>0.9552 / 0.9552 / 0.9552</td><td>0.9552</td><td>0.9549</td></tr>
+<tr><td>v2 completed only</td><td>26/40</td><td>239</td><td>231</td><td>1.0000 / 0.9665 / 0.9830</td><td>0.9394 / 0.9079 / 0.9234</td><td>0.9079</td><td>0.9229</td></tr>
+</tbody></table>
+<h3>Shared completed subset (both versions returned <code>ok</code>)</h3>
+<p>On the 18 answers completed by both versions (gold claims G=163, predictions P=163 per run), joint F1 is 0.9509 for v1 and 0.9571 for v2 (delta +0.0061). The full 40-answer gain is therefore concentrated in answers where the versions differ in completion status.</p>
+<h2>Check split (labels held out)</h2>
+<table><thead><tr><th>Run</th><th>Scheduled</th><th>OK</th><th>Errors</th><th>Predictions</th><th>Quality metrics</th></tr></thead><tbody>
+<tr><td>v1-check</td><td>10</td><td>5</td><td>5</td><td>44</td><td>None (labels unavailable)</td></tr>
+<tr><td>v2-check</td><td>10</td><td>9</td><td>1</td><td>83</td><td>None (labels unavailable)</td></tr>
+</tbody></table>
+<h2>Claim state transitions (development)</h2>
+<p>65 gold claims moved to <code>correct</code> and 40 moved away from <code>correct</code> between v1 and v2. These transitions include answer-level completion changes and are not a pure prompt-effect measurement.</p>
+<h2>Limitations</h2>
+<ul>
+<li>Only 40 development answers and 10 check answers are available; the paired bootstrap interval includes zero even on development.</li>
+<li>Only one saved live run exists per version and split; run-to-run variance was not measured.</li>
+<li>Completion differs between v1 and v2 (22/40 vs 26/40 development) and the shared-completed subset shows only a small difference; the headline gain is not evidence of a general quality improvement.</li>
+<li>The cause of the provider timeouts is not proven. The 15-second per-request limit was kept in the original artifacts; later code disables hidden SDK retries so the explicit one-retry policy is the only retry layer.</li>
+<li>Check-split labels are unavailable offline, so no check quality metric is reported.</li>
+<li>The v2 prompt and the shared deterministic validation/filter changes are confounded relative to the earlier historical frozen runs; both corrected final runs share one source revision and differ in prompt version.</li>
+</ul>
+<h2>Reproduction</h2>
+<pre><code>
+make test
+make verify
+make report
+</code></pre>
+</body>
+</html>

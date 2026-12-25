@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from typing import Any
 
 import pytest
 
@@ -152,3 +153,108 @@ def test_injection_canary_is_development_only_and_checks_marker_extraction() -> 
     assert unsafe["canaries"][0]["marker_extracted"] is True
     with pytest.raises(ValueError, match="development-only"):
         injection_canary_report("check", [answer("A07", text, split="check")], [outcome("A07", [])])
+
+
+def _ten_fact_split(outcomes_by_answer: dict[str, list[Claim]]) -> Any:
+    text = " ".join(f"Fact {index} is true." for index in range(10))
+    spans: list[tuple[int, int]] = []
+    cursor = 0
+    for index in range(10):
+        sentence = f"Fact {index} is true."
+        spans.append((cursor, cursor + len(sentence)))
+        cursor += len(sentence) + 1
+    scheduled = [answer("A01", text), answer("A02", text)]
+    gold_rows = [
+        GoldClaim(
+            answer_id=answer_id,
+            claim_id=f"{answer_id}-g{index}",
+            start_char=start,
+            end_char=end,
+            quote=text[start:end],
+            expected_label="supported",
+            explanation="test",
+        )
+        for answer_id in ("A01", "A02")
+        for index, (start, end) in enumerate(spans)
+    ]
+    outcomes = [outcome(answer_id, claims) for answer_id, claims in outcomes_by_answer.items()]
+    return evaluate_split("development", scheduled, outcomes, gold_rows)
+
+
+def test_paired_bootstrap_for_reports_bootstraps_aggregate_joint_f1_not_mean_answer_f1() -> None:
+    text = " ".join(f"Fact {index} is true." for index in range(10))
+    spans: list[tuple[int, int]] = []
+    cursor = 0
+    for index in range(10):
+        sentence = f"Fact {index} is true."
+        spans.append((cursor, cursor + len(sentence)))
+        cursor += len(sentence) + 1
+    a01_claims = [claim("A01", text, start, end) for start, end in spans]
+    a02_claims = [claim("A02", text, start, end) for start, end in spans]
+    v1 = _ten_fact_split({"A01": a01_claims, "A02": []})
+    v2 = _ten_fact_split({"A01": a01_claims, "A02": a02_claims})
+
+    # v1: C=10, P=10, G=20 -> aggregate joint F1 20/30.  Mean per-answer
+    # joint F1 is (1 + 0)/2 = 0.5, which was the old buggy estimand.
+    assert v1.metrics.joint_f1 == pytest.approx(20 / 30)
+    assert v2.metrics.joint_f1 == pytest.approx(1.0)
+    result = paired_bootstrap_ci(v1, v2, resamples=500, seed=3)
+
+    assert result.estimate == pytest.approx(v2.metrics.joint_f1 - v1.metrics.joint_f1)
+    assert result.estimate != pytest.approx(0.5)
+    assert result.method == "paired_answer_aggregate"
+    assert result.answers == 2
+    assert result.lower is not None and result.upper is not None
+    assert result.lower <= result.upper
+
+
+def test_paired_bootstrap_is_seed_deterministic_for_reports() -> None:
+    text = " ".join(f"Fact {index} is true." for index in range(10))
+    spans: list[tuple[int, int]] = []
+    cursor = 0
+    for index in range(10):
+        sentence = f"Fact {index} is true."
+        spans.append((cursor, cursor + len(sentence)))
+        cursor += len(sentence) + 1
+    a01 = [claim("A01", text, start, end) for start, end in spans]
+    a02 = [claim("A02", text, start, end) for start, end in spans]
+    v1 = _ten_fact_split({"A01": a01, "A02": []})
+    v2 = _ten_fact_split({"A01": a01, "A02": a02})
+    one = paired_bootstrap_ci(v1, v2, resamples=200, seed=11)
+    two = paired_bootstrap_ci(v1, v2, resamples=200, seed=11)
+    assert one.as_dict() == two.as_dict()
+
+
+def test_paired_bootstrap_rejects_unpaired_answers_and_splits() -> None:
+    text = "Alpha is true."
+    answer_one = [answer("A01", text)]
+    answer_two = [answer("A01", text), answer("A02", text)]
+    gold_rows = [GoldClaim(
+        answer_id="A01",
+        claim_id="g1",
+        start_char=0,
+        end_char=len(text),
+        quote=text,
+        expected_label="supported",
+        explanation="test",
+    )]
+    v1 = evaluate_split("development", answer_one, [outcome("A01", [])], gold_rows)
+    v2 = evaluate_split(
+        "development", answer_two, [outcome("A01", []), outcome("A02", [])], gold_rows
+    )
+    with pytest.raises(ValueError, match="same scheduled answers"):
+        paired_bootstrap_ci(v1, v2)
+    check = evaluate_split("check", [answer("A01", text, split="check")], [outcome("A01", [])], None)
+    with pytest.raises(ValueError, match="different splits"):
+        paired_bootstrap_ci(v1, check)
+
+
+def test_paired_bootstrap_is_null_for_unlabeled_check_reports() -> None:
+    text = "Alpha is true."
+    check_answer = answer("A41", text, split="check")
+    result = evaluate_split("check", [check_answer], [outcome("A41", [])], None)
+    ci = paired_bootstrap_ci(result, result)
+    assert ci.estimate is None
+    assert ci.lower is None and ci.upper is None
+    assert ci.answers == 1
+    assert ci.method == "paired_answer_aggregate"

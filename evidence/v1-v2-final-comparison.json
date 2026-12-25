@@ -2065,11 +2065,12 @@
   "paired_bootstrap_ci": {
     "answers": 40,
     "confidence": 0.95,
-    "estimate": 0.06899621212121212,
-    "lower": -0.08678077651515148,
+    "estimate": 0.04948049760306528,
+    "lower": -0.07866672563044545,
+    "method": "paired_answer_aggregate",
     "resamples": 2000,
     "seed": 0,
-    "upper": 0.22042550505050507
+    "upper": 0.17650085659469772
   },
   "per_answer_deltas": {
     "A01": {
