@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import asyncio
 from typing import Any
 
 from fastapi.testclient import TestClient
@@ -8,7 +7,6 @@ from fastapi.testclient import TestClient
 from claimlens.api.app import create_app
 from claimlens.contracts import (
     AgentOutput,
-    Claim,
     ProviderTimeoutError,
     UnknownBrandError,
 )
@@ -196,6 +194,21 @@ def test_classify_rejects_invalid_agent_version() -> None:
 
     assert response.status_code == 422
     assert response.json()["type"] == "validation_error"
+
+
+def test_classify_rejects_blank_required_fields_and_missing_fields() -> None:
+    for overrides in (
+        {"answer_id": ""},
+        {"brand_id": ""},
+        {"question": None},
+        {"ai_answer": None},
+    ):
+        response = _client().post("/classify", json=_classify_payload(**overrides))
+        assert response.status_code == 422
+        assert response.json() == {"type": "validation_error", "message": "invalid request"}
+    missing = _classify_payload()
+    del missing["question"]
+    assert _client().post("/classify", json=missing).status_code == 422
 
 
 def test_evaluation_run_is_201_and_check_metrics_are_null() -> None:
