@@ -1,0 +1,29 @@
+[
+  {
+    "answer_id": "A01",
+    "claims": [],
+    "error_message": "quote does not equal its exact source span",
+    "error_type": "invalid_output",
+    "latency_ms": 16569.130500080064,
+    "status": "error",
+    "trace_id": "6de3e42a575c4d35a9f885e382a99280"
+  },
+  {
+    "answer_id": "A02",
+    "claims": [],
+    "error_message": "provider request timed out",
+    "error_type": "provider_timeout",
+    "latency_ms": 34638.95587483421,
+    "status": "error",
+    "trace_id": "c87e83d6d3614c6c8a86b9dffcbd5478"
+  },
+  {
+    "answer_id": "A03",
+    "claims": [],
+    "error_message": "quote does not equal its exact source span",
+    "error_type": "invalid_output",
+    "latency_ms": 15953.170000109822,
+    "status": "error",
+    "trace_id": "70bd008e52bc413bb9d452f5017fe6d8"
+  }
+]

@@ -450,7 +450,7 @@ def audit(root: str | Path = ".") -> dict[str, Any]:
                     f"artifacts/{REQUIRED_RUNS['v1_check'][0]}",
                     f"artifacts/{REQUIRED_RUNS['v2_check'][0]}",
                 ],
-                "note": "All other artifact directories are retained historical or exploratory evidence and are excluded from the final comparison.",
+                "note": "All other artifact directories are retained as historical or exploratory evidence under artifacts/superseded/ and are excluded from the final comparison.",
             },
             "late_candidate_receipt": {
                 "status": late_candidate_status,

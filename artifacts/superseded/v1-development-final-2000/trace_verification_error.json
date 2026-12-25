@@ -1,0 +1,4 @@
+{
+  "message": "Langfuse trace not ingested after 120s: status=200 body={\"data\":[],\"meta\":{}}",
+  "type": "TimeoutError"
+}

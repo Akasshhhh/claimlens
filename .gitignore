@@ -25,12 +25,7 @@ temp/
 evidence/runs/
 *.log
 
-# Superseded exploratory artifacts; required final evidence remains tracked.
-artifacts/diagnosis-*/
-artifacts/v1-development-final-2000/
-artifacts/v1-development-final/
-
-# The supplied assessment inputs stay outside the public repository.
+# The supplied local inputs stay outside the public repository.
 answers.csv
 brand_facts.csv
 development_gold.csv

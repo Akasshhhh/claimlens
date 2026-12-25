@@ -421,6 +421,9 @@ def _manifest_paths(previous: dict[str, Any]) -> list[str]:
             "prompts/v2.txt",
         )
     )
+    archive = ROOT / "evidence" / "archive"
+    if archive.exists():
+        paths.update(path.relative_to(ROOT).as_posix() for path in archive.rglob("*") if path.is_file())
     paths.discard("evidence/MANIFEST.json")
     # The audit snapshot reports the manifest's state and therefore cannot be
     # hashed inside that same manifest without creating a self-reference.
@@ -455,9 +458,9 @@ def _manifest(summary: dict[str, Any], comparison: dict[str, Any]) -> dict[str, 
         "working_tree_status": "generated_snapshot",
         "coverage": {
             "included": [
-                "all currently existing files below artifacts/",
+                "all currently existing files below artifacts/ (canonical runs, artifacts/README.md, and artifacts/superseded/)",
                 "selected historical/current files previously listed under evidence/",
-                "evidence/audit/**, evidence/analysis/**, and evidence/submission/**",
+                "evidence/archive/**, evidence/audit/**, evidence/analysis/**, and evidence/submission/**",
                 "evidence/diagnosis/**, evidence/exchanges/**, evidence/langfuse/**, and evidence/supplementary/**",
                 "evidence/audit-notes.md and evidence/run-smoke.txt",
                 "prompts/v1.txt and prompts/v2.txt",
@@ -465,7 +468,7 @@ def _manifest(summary: dict[str, Any], comparison: dict[str, Any]) -> dict[str, 
             ],
             "excluded": [
                 "source code and tests outside the selected evidence scope",
-                "README.md, HANDOFF.md, Assessment.docx, .env, and virtual-environment files",
+                "README.md, docs/**, reports/**, Assessment.docx, .env, and virtual-environment files",
                 "untracked files outside the selected evidence scope",
                 "evidence/audit/current-audit.json (derived snapshot; self-referential if hashed)",
             ],
@@ -486,8 +489,10 @@ def _manifest(summary: dict[str, Any], comparison: dict[str, Any]) -> dict[str, 
         },
         "tags": tags,
         "historical_status": {
-            "artifact_policy": "Only the four final artifact directories named by final_runs feed final-run-summary.json and v1-v2-final-comparison.json. Other artifact directories are retained historical/exploratory evidence.",
+            "artifact_policy": "Only the four final artifact directories named by final_runs feed final-run-summary.json and v1-v2-final-comparison.json. Superseded/diagnostic evidence is preserved under artifacts/superseded/.",
             "superseded_evidence": {
+                "artifacts/superseded/": "Superseded diagnostic and historical frozen runs; preserved as evidence, excluded from canonical comparison",
+                "evidence/archive/v1-v2-final-comparison-pre-bootstrap-fix.json": "Pre-fix comparison using the old per-answer mean bootstrap; superseded by evidence/v1-v2-final-comparison.json",
                 "evidence/run-summary.json": "historical zero-prediction/early sequence; superseded by evidence/final-run-summary.json",
                 "evidence/v1-v2-comparison.json": "historical comparison; superseded by evidence/v1-v2-final-comparison.json",
                 "evidence/v1-injection-canary.json": "historical canary output; final counterpart is evidence/v1-final-injection-canary.json",

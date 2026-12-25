@@ -1,0 +1,32 @@
+[
+  {
+    "elapsed_seconds": 17.096,
+    "observation_count": 2,
+    "observation_names": [
+      "get_brand_facts",
+      "claimlens.answer"
+    ],
+    "trace_id": "54f656efa7db4362b652d964e70a0eb8"
+  },
+  {
+    "elapsed_seconds": 1.031,
+    "observation_count": 4,
+    "observation_names": [
+      "model-turn-2",
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "bbbbf73555ac4166bf7f6c736a5b5572"
+  },
+  {
+    "elapsed_seconds": 1.276,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "d81e6be2b931495d8dfdc273679bcf74"
+  }
+]

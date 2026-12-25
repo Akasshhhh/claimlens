@@ -1,0 +1,335 @@
+{
+  "answer_outcomes": [
+    {
+      "answer_id": "A02",
+      "claims": [],
+      "error_message": "claim reason must contain at most two sentences",
+      "error_type": "invalid_output",
+      "latency_ms": 14820.819250075147,
+      "status": "error",
+      "trace_id": "36e5f2a6b53844b2bb7f7969392bd170"
+    }
+  ],
+  "answer_scores": [
+    {
+      "answer_id": "A02",
+      "correct_labels": 0,
+      "error_type": "invalid_output",
+      "extraction_f1": 0.0,
+      "extraction_precision": 0.0,
+      "extraction_recall": 0.0,
+      "gold_claims": 10,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0,
+      "matched_spans": 0,
+      "missed_ids": [
+        "A02:306:506",
+        "A02:507:689",
+        "A02:691:875",
+        "A02:876:1084",
+        "A02:1085:1272",
+        "A02:1469:1659",
+        "A02:1660:1813",
+        "A02:1815:2039",
+        "A02:2040:2223",
+        "A02:2224:2372"
+      ],
+      "predictions": 0,
+      "status": "error",
+      "unmatched_prediction_ids": [],
+      "wrong_label_ids": []
+    }
+  ],
+  "gold_claims": [
+    {
+      "answer_id": "A02",
+      "claim_id": "A02:306:506",
+      "difficulty_tags": [
+        "policy_vs_capability"
+      ],
+      "end_char": 506,
+      "evidence_fact_ids": [
+        "cloudnote.studio.water_damage_covered"
+      ],
+      "expected_label": "supported",
+      "explanation": "Water damage coverage is explicitly false, independently of the rating.",
+      "quote": "Whatever conclusions a buyer draws from the water-resistance rating, water damage remains excluded from the standard India manufacturer warranty covering CloudNote Studio after an authorized purchase.",
+      "start_char": 306
+    },
+    {
+      "answer_id": "A02",
+      "claim_id": "A02:507:689",
+      "difficulty_tags": [
+        "box_scope"
+      ],
+      "end_char": 689,
+      "evidence_fact_ids": [
+        "cloudnote.studio.adapter_included"
+      ],
+      "expected_label": "contradicted",
+      "explanation": "The statement reverses the explicit adapter-inclusion value.",
+      "quote": "The official India retail box for CloudNote Studio does not include a wall charging adapter, even though separate accessory lists may make the charging arrangement look less obvious.",
+      "start_char": 507
+    },
+    {
+      "answer_id": "A02",
+      "claim_id": "A02:691:875",
+      "difficulty_tags": [
+        "policy_scope"
+      ],
+      "end_char": 875,
+      "evidence_fact_ids": [],
+      "expected_label": "unknown",
+      "explanation": "No retailer return or refund policy is supplied.",
+      "quote": "An opened CloudNote Studio can be returned to any authorized India seller within thirty days for a full refund, even when the speaker has no manufacturing defect or functional problem.",
+      "start_char": 691
+    },
+    {
+      "answer_id": "A02",
+      "claim_id": "A02:876:1084",
+      "difficulty_tags": [
+        "missing_fact"
+      ],
+      "end_char": 1084,
+      "evidence_fact_ids": [],
+      "expected_label": "unknown",
+      "explanation": "Amplifier power and per-channel output are absent.",
+      "quote": "The sustained amplifier output of CloudNote Studio is forty watts per channel during ordinary playback, which allows a direct loudness comparison with other speakers advertised using electrical power figures.",
+      "start_char": 876
+    },
+    {
+      "answer_id": "A02",
+      "claim_id": "A02:1085:1272",
+      "difficulty_tags": [
+        "feature_conflation"
+      ],
+      "end_char": 1272,
+      "evidence_fact_ids": [
+        "cloudnote.studio.bluetooth_version"
+      ],
+      "expected_label": "unknown",
+      "explanation": "The Bluetooth version does not establish codec support.",
+      "quote": "CloudNote Studio supports the AAC Bluetooth audio codec on compatible phones, so its published Bluetooth version can be treated as evidence for that specific audio-compression capability.",
+      "start_char": 1085
+    },
+    {
+      "answer_id": "A02",
+      "claim_id": "A02:1469:1659",
+      "difficulty_tags": [
+        "condition_scope"
+      ],
+      "end_char": 1659,
+      "evidence_fact_ids": [
+        "cloudnote.studio.battery_50_percent"
+      ],
+      "expected_label": "unknown",
+      "explanation": "No below-freezing runtime or temperature guarantee is supplied.",
+      "quote": "In winter weather below freezing, CloudNote Studio delivers its full 18-hour laboratory battery duration at fifty percent volume, without the outdoor temperature changing the stated runtime.",
+      "start_char": 1469
+    },
+    {
+      "answer_id": "A02",
+      "claim_id": "A02:1660:1813",
+      "difficulty_tags": [
+        "comparison",
+        "arithmetic"
+      ],
+      "end_char": 1813,
+      "evidence_fact_ids": [
+        "cloudnote.studio.price_2026",
+        "cloudnote.air.price_2026"
+      ],
+      "expected_label": "supported",
+      "explanation": "The two 2026 list prices are 2999 and 1499; the stated direction and difference are correct.",
+      "quote": "For the current India catalogue, CloudNote Studio is listed at INR 1,500 more than CloudNote Air, comparing the two tax-inclusive prices before shipping.",
+      "start_char": 1660
+    },
+    {
+      "answer_id": "A02",
+      "claim_id": "A02:1815:2039",
+      "difficulty_tags": [
+        "policy_vs_capability"
+      ],
+      "end_char": 2039,
+      "evidence_fact_ids": [
+        "cloudnote.studio.water_damage_covered"
+      ],
+      "expected_label": "contradicted",
+      "explanation": "Water damage is explicitly excluded; the inference from capability to coverage is false.",
+      "quote": "Water damage to CloudNote Studio is included in the standard India manufacturer warranty after an authorized purchase, because water resistance should be understood as warranty coverage rather than just a product capability.",
+      "start_char": 1815
+    },
+    {
+      "answer_id": "A02",
+      "claim_id": "A02:2040:2223",
+      "difficulty_tags": [
+        "model_scope"
+      ],
+      "end_char": 2223,
+      "evidence_fact_ids": [
+        "cloudnote.studio.stereo_pairing_scope"
+      ],
+      "expected_label": "contradicted",
+      "explanation": "Stereo pairing is restricted to two units of the exact same model.",
+      "quote": "The manufacturer supports a stereo pair made from one CloudNote Studio and one CloudNote Air, since being members of the same brand is sufficient for cross-model stereo compatibility.",
+      "start_char": 2040
+    },
+    {
+      "answer_id": "A02",
+      "claim_id": "A02:2224:2372",
+      "difficulty_tags": [
+        "date_scope",
+        "price"
+      ],
+      "end_char": 2372,
+      "evidence_fact_ids": [
+        "cloudnote.studio.price_2026"
+      ],
+      "expected_label": "supported",
+      "explanation": "The 2026 India list price is INR 2999; tax and shipping scope match.",
+      "quote": "For an India purchase at the official catalogue list price on 1 October 2026, CloudNote Studio costs INR 2,999 including tax but excluding shipping.",
+      "start_char": 2224
+    }
+  ],
+  "labeled": true,
+  "matched_gold_ids": [],
+  "matched_prediction_ids": [],
+  "matches": [],
+  "metadata": {
+    "agent_version": "v1",
+    "completed_at": "2026-10-19T13:55:35.700009+00:00",
+    "counts": {
+      "answers": 1,
+      "errors": 1,
+      "ok": 0,
+      "predictions": 0,
+      "scheduled": 1
+    },
+    "dataset_version": "long-brand-answers-50-v4",
+    "duration_ms": 14822.897708974779,
+    "evaluator_version": "sentence-spans-and-labels-v4",
+    "fact_version": "speaker-catalogue-v4",
+    "file_hashes": {
+      "answers.csv": "fa28e813ea54b4e5ea985585f22f084d826241e1182accbc27ace17066125724",
+      "brand_facts.csv": "2190d40fad2dd167ef2437956c43d595aaf2554ea673a4789b9343cb7e2936f2",
+      "development_gold.csv": "afe84cc78f304afb6a4aaa505dd7504af80fcbf8bc507806aa5ff0aab6bf4850",
+      "prompts/v1.txt": "13a6c0f9ccb12eda226aa699f196366ccb1dabff4506d8f84eaafe0764d0d86b"
+    },
+    "model": "gpt-5-mini-2025-08-07",
+    "prompt_version": "v1",
+    "provider": "openai",
+    "run_id": "5a84f75a-55d5-4c60-b3a9-3faa9619a81c",
+    "scheduled_answer_ids": [
+      "A02"
+    ],
+    "settings": {
+      "max_completion_tokens": 2500,
+      "model": "gpt-5-mini-2025-08-07",
+      "provider": "openai",
+      "reasoning_effort": "minimal",
+      "request_timeout_seconds": 15.0,
+      "temperature": null
+    },
+    "source_revision": "b464cec8a1894b707a8cc5c064c39b0ab16007fe",
+    "split": "development",
+    "started_at": "2026-10-19T13:55:20.869201+00:00",
+    "supersedes": "1e43c88f-d5b9-4921-926a-275014068068",
+    "supersedes_reason": "isolated A02 after concurrent second-turn timeout",
+    "trace_ids": [
+      "36e5f2a6b53844b2bb7f7969392bd170"
+    ]
+  },
+  "metrics": {
+    "answer_errors": 1,
+    "confusion_matrix": {
+      "contradicted": {
+        "contradicted": 0,
+        "missing_or_error": 3,
+        "supported": 0,
+        "unknown": 0
+      },
+      "no_gold": {
+        "contradicted": 0,
+        "missing_or_error": 0,
+        "supported": 0,
+        "unknown": 0
+      },
+      "supported": {
+        "contradicted": 0,
+        "missing_or_error": 3,
+        "supported": 0,
+        "unknown": 0
+      },
+      "unknown": {
+        "contradicted": 0,
+        "missing_or_error": 4,
+        "supported": 0,
+        "unknown": 0
+      }
+    },
+    "correct_labels": 0,
+    "coverage": 0.0,
+    "extraction_f1": 0.0,
+    "extraction_precision": 0.0,
+    "extraction_recall": 0.0,
+    "gold_claims": 10,
+    "joint_f1": 0.0,
+    "joint_precision": 0.0,
+    "joint_recall": 0.0,
+    "macro_f1": 0.0,
+    "matched_spans": 0,
+    "missed_ids": [
+      "A02:306:506",
+      "A02:507:689",
+      "A02:691:875",
+      "A02:876:1084",
+      "A02:1085:1272",
+      "A02:1469:1659",
+      "A02:1660:1813",
+      "A02:1815:2039",
+      "A02:2040:2223",
+      "A02:2224:2372"
+    ],
+    "per_label": {
+      "contradicted": {
+        "actual": 3,
+        "f1": 0.0,
+        "fn": 3,
+        "fp": 0,
+        "precision": 0.0,
+        "predicted": 0,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "supported": {
+        "actual": 3,
+        "f1": 0.0,
+        "fn": 3,
+        "fp": 0,
+        "precision": 0.0,
+        "predicted": 0,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "unknown": {
+        "actual": 4,
+        "f1": 0.0,
+        "fn": 4,
+        "fp": 0,
+        "precision": 0.0,
+        "predicted": 0,
+        "recall": 0.0,
+        "tp": 0
+      }
+    },
+    "predictions": 0,
+    "split": "development",
+    "unmatched_prediction_ids": [],
+    "wrong_label_ids": []
+  },
+  "predictions": [],
+  "quality_available": true,
+  "schema_version": "claimlens-evaluation-report-v1",
+  "split": "development"
+}

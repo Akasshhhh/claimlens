@@ -1,0 +1,11 @@
+[
+  {
+    "answer_id": "A02",
+    "claims": [],
+    "error_message": "claim reason must contain at most two sentences",
+    "error_type": "invalid_output",
+    "latency_ms": 14820.819250075147,
+    "status": "error",
+    "trace_id": "36e5f2a6b53844b2bb7f7969392bd170"
+  }
+]

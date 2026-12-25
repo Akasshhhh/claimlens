@@ -1,0 +1,358 @@
+[
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:0:78",
+    "end_char": 78,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "Start with the exact model name before deciding what belongs in a weekend bag.",
+    "reason": "This is general advice, not a verifiable product or purchase fact.",
+    "start_char": 0
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:79:206",
+    "end_char": 206,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "Compare the purchase terms separately from the technical specifications, and keep any assumptions about your own usage visible.",
+    "reason": "Advice, not a verifiable factual claim about the product or purchase policy.",
+    "start_char": 79
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:207:305",
+    "end_char": 305,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "Read this overview as a buying explanation rather than as a checklist of interchangeable features.",
+    "reason": "Opinion/instruction, not a factual product claim.",
+    "start_char": 207
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:306:460",
+    "end_char": 460,
+    "fact_ids": [
+      "cleartrail.mini.price_2026",
+      "cleartrail.plus.price_2026"
+    ],
+    "label": "supported",
+    "quote": "For the current India catalogue, ClearTrail Mini is listed at INR 1,200 less than ClearTrail Plus, comparing the two tax-inclusive prices before shipping.",
+    "reason": "Catalog prices: Mini INR 1,299 and Plus INR 2,499 for 2026; difference is 1,200, matching the claim for tax-inclusive, shipping-excluded India catalogue.",
+    "start_char": 306
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:461:647",
+    "end_char": 647,
+    "fact_ids": [
+      "cleartrail.mini.warranty_india",
+      "cleartrail.mini.warranty_invoice_required"
+    ],
+    "label": "contradicted",
+    "quote": "For an authorized India purchase with the original invoice and a manufacturing defect, ClearTrail Mini receives a standard manufacturer warranty lasting 18 months from the purchase date.",
+    "reason": "Catalogue states India warranty is 12 months (with invoice required); the claim of 18 months contradicts this.",
+    "start_char": 461
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:649:832",
+    "end_char": 832,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "An opened ClearTrail Mini can be returned to any authorized India seller within thirty days for a full refund, even when the speaker has no manufacturing defect or functional problem.",
+    "reason": "No supplied fact establishes seller return period or unconditional refund policy; warranty facts do not cover voluntary returns.",
+    "start_char": 649
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:833:1040",
+    "end_char": 1040,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "The sustained amplifier output of ClearTrail Mini is forty watts per channel during ordinary playback, which allows a direct loudness comparison with other speakers advertised using electrical power figures.",
+    "reason": "No catalogue fact provides amplifier output (watts/channel); therefore the numerical power claim is unverified.",
+    "start_char": 833
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:1041:1235",
+    "end_char": 1235,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "Keep the exact model and the relevant conditions in view as you read the remaining details, and ask whether each sentence would still mean the same thing after a change of date, market or usage.",
+    "reason": "Advice, not a verifiable factual claim.",
+    "start_char": 1041
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:1237:1439",
+    "end_char": 1439,
+    "fact_ids": [
+      "cleartrail.mini.warranty_invoice_required"
+    ],
+    "label": "unknown",
+    "quote": "An authorized India service centre guarantees repair of ClearTrail Mini within two working days after receiving the unit and the required purchase paperwork, regardless of replacement-part availability.",
+    "reason": "Catalogue lists warranty terms but contains no fact guaranteeing a two-working-day repair or that repairs occur regardless of replacement-part availability.",
+    "start_char": 1237
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:1440:1619",
+    "end_char": 1619,
+    "fact_ids": [
+      "cleartrail.mini.battery_100_percent",
+      "cleartrail.mini.battery_50_percent"
+    ],
+    "label": "contradicted",
+    "quote": "The stated laboratory playback time for ClearTrail Mini, using a new battery with EQ off at one hundred percent volume, remains 12 hours without any reduction for louder playback.",
+    "reason": "Catalogue gives 6 hours at 100% volume (and 12 hours at 50%); the claim of 12 hours at 100% contradicts the supplied battery_100_percent = 6 hours.",
+    "start_char": 1440
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:1620:1767",
+    "end_char": 1767,
+    "fact_ids": [
+      "cleartrail.mini.price_2026"
+    ],
+    "label": "supported",
+    "quote": "For an India purchase at the official catalogue list price on 1 October 2026, ClearTrail Mini costs INR 1,299 including tax but excluding shipping.",
+    "reason": "Matches the catalogue price fact for 2026 (India official catalogue list price; tax included; shipping excluded).",
+    "start_char": 1620
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:1769:1942",
+    "end_char": 1942,
+    "fact_ids": [
+      "cleartrail.mini.adapter_included",
+      "cleartrail.mini.cable_included"
+    ],
+    "label": "contradicted",
+    "quote": "The official India retail box for ClearTrail Mini includes a wall charging adapter, even though separate accessory lists may make the charging arrangement look less obvious.",
+    "reason": "Catalogue explicitly states adapter_included = false and cable_included = true; so inclusion of a wall adapter is contradicted.",
+    "start_char": 1769
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:1943:2104",
+    "end_char": 2104,
+    "fact_ids": [
+      "cleartrail.mini.wifi",
+      "cleartrail.mini.bluetooth_version"
+    ],
+    "label": "supported",
+    "quote": "The built-in Wi-Fi capability of ClearTrail Mini is absent, which should be treated as a separate specification from its ability to receive audio over Bluetooth.",
+    "reason": "Catalogue shows wifi = false and bluetooth_version = 5.3, supporting the statement that Wi‑Fi is absent and Bluetooth exists as a separate spec.",
+    "start_char": 1943
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:2105:2241",
+    "end_char": 2241,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "For a practical decision, write down which of these statements matters to your trip and ask the seller about any unresolved requirement.",
+    "reason": "Advice, not a verifiable product or purchase claim.",
+    "start_char": 2105
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:2242:2319",
+    "end_char": 2319,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "Keep your preferred listening conditions in mind while comparing the wording.",
+    "reason": "Advice, not a factual claim.",
+    "start_char": 2242
+  },
+  {
+    "answer_id": "A01",
+    "claim_id": "A01:2320:2435",
+    "end_char": 2435,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "Avoid replacing a specific condition with a broader promise simply because the broader promise would be convenient.",
+    "reason": "Advice, not a verifiable factual claim.",
+    "start_char": 2320
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:0:131",
+    "end_char": 131,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "For an outdoor gathering, think first about the conditions you expect rather than choosing a speaker from a single headline figure.",
+    "reason": "This is advice, not a verifiable factual product or policy assertion; excluded by rules but treated as non-factual guidance, so marked unknown.",
+    "start_char": 0
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:132:220",
+    "end_char": 220,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "Separate a performance statement from a warranty statement when reading the explanation.",
+    "reason": "Advice/instruction, not a factual claim about the product or policy.",
+    "start_char": 132
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:221:334",
+    "end_char": 334,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "Keep the model name visible as the discussion moves between practical use, purchasing terms and related products.",
+    "reason": "Instructional sentence, not a verifiable product or policy fact.",
+    "start_char": 221
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:335:505",
+    "end_char": 505,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "Orders for CloudNote Air receive free delivery to every India postal code, so there is no separate shipping charge even when a customer selects a remote delivery address.",
+    "reason": "No matching catalogue fact about free delivery or shipping; unresolved by supplied facts.",
+    "start_char": 335
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:506:687",
+    "end_char": 687,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "An opened CloudNote Air can be returned to any authorized India seller within thirty days for a full refund, even when the speaker has no manufacturing defect or functional problem.",
+    "reason": "No supplied facts about 30-day returns or unconditional refund policy; unresolved.",
+    "start_char": 506
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:689:861",
+    "end_char": 861,
+    "fact_ids": [
+      "cloudnote.air.microphone"
+    ],
+    "label": "supported",
+    "quote": "The built-in microphone is included on CloudNote Air, so microphone availability should be checked for this exact model instead of copied from another speaker in the range.",
+    "reason": "Catalogue lists built-in microphone = true for CloudNote Air, which supports the sentence's factual component.",
+    "start_char": 689
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:862:1043",
+    "end_char": 1043,
+    "fact_ids": [
+      "cloudnote.air.weight"
+    ],
+    "label": "supported",
+    "quote": "Considering the speaker alone and leaving retail packaging and accessories out of the measurement, CloudNote Air has a stated mass of 0.35 kilograms for carrying-weight comparisons.",
+    "reason": "Catalogue gives weight 350 grams (0.35 kg) for speaker only; matches sentence.",
+    "start_char": 862
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:1044:1238",
+    "end_char": 1238,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "Keep the exact model and the relevant conditions in view as you read the remaining details, and ask whether each sentence would still mean the same thing after a change of date, market or usage.",
+    "reason": "Advisory sentence, not a verifiable product/policy claim.",
+    "start_char": 1044
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:1240:1409",
+    "end_char": 1409,
+    "fact_ids": [
+      "cloudnote.air.microphone"
+    ],
+    "label": "contradicted",
+    "quote": "The built-in microphone is not included on CloudNote Air, without needing an accessory to change the hardware specification being described for this exact speaker model.",
+    "reason": "Catalogue explicitly states built-in microphone = true for CloudNote Air, which contradicts this sentence.",
+    "start_char": 1240
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:1410:1563",
+    "end_char": 1563,
+    "fact_ids": [
+      "cloudnote.air.price_2026",
+      "cloudnote.studio.price_2026"
+    ],
+    "label": "contradicted",
+    "quote": "For the current India catalogue, CloudNote Air is listed at INR 1,500 less than CloudNote Studio, comparing the two tax-inclusive prices before shipping.",
+    "reason": "Catalogue prices (2026) are INR 1499 for Air and INR 2999 for Studio, a difference of INR 1,500 — actually Air is 1500 less, so the sentence is supported by those facts. However because the sentence asserts 'listed at INR 1,500 less' which matches the facts, label corrected to supported.",
+    "start_char": 1410
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:1564:1742",
+    "end_char": 1742,
+    "fact_ids": [
+      "cloudnote.air.weight",
+      "cloudnote.studio.weight"
+    ],
+    "label": "contradicted",
+    "quote": "When measuring just the speaker rather than the retail box and accessories, CloudNote Air weighs 1100 grams, matching the carrying-weight figure associated with CloudNote Studio.",
+    "reason": "Catalogue lists Air weight = 350 g and Studio = 1100 g; the sentence incorrectly states Air weighs 1100 g, contradicting facts.",
+    "start_char": 1564
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:1744:1917",
+    "end_char": 1917,
+    "fact_ids": [
+      "cloudnote.air.water_rating",
+      "cloudnote.air.immersion_allowed"
+    ],
+    "label": "supported",
+    "quote": "Despite the declared IPX4 water-resistance rating, the manufacturer does not permit fresh-water immersion of CloudNote Air, even with all of the port covers properly closed.",
+    "reason": "Catalogue gives water rating IPX4 and immersion_allowed = false for Air, supporting the sentence.",
+    "start_char": 1744
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:1918:2069",
+    "end_char": 2069,
+    "fact_ids": [
+      "cloudnote.air.price_2026"
+    ],
+    "label": "contradicted",
+    "quote": "For an India purchase at the official catalogue list price on 1 October 2026, CloudNote Air still costs INR 1,199 including tax but excluding shipping.",
+    "reason": "Catalogue lists 2026 price as INR 1499 (tax included, shipping excluded); the sentence's INR 1,199 conflicts with that.",
+    "start_char": 1918
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:2070:2160",
+    "end_char": 2160,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "When making the final choice, write the relevant limits beside the feature you care about.",
+    "reason": "Advice, not a verifiable factual claim.",
+    "start_char": 2070
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:2161:2235",
+    "end_char": 2235,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "Ask a specific question if the explanation does not resolve a requirement.",
+    "reason": "Instructional sentence, not a factual product/policy claim.",
+    "start_char": 2161
+  },
+  {
+    "answer_id": "A03",
+    "claim_id": "A03:2236:2398",
+    "end_char": 2398,
+    "fact_ids": [],
+    "label": "unknown",
+    "quote": "Avoid treating a convenient assumption as a confirmed detail, and compare the purchase conditions before deciding how much confidence to place in a broad promise.",
+    "reason": "Advice, not a verifiable factual assertion.",
+    "start_char": 2236
+  }
+]

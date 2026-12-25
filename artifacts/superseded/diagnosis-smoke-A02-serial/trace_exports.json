@@ -1,0 +1,13 @@
+[
+  {
+    "elapsed_seconds": 14.666,
+    "observation_count": 4,
+    "observation_names": [
+      "model-turn-2",
+      "model-turn-1",
+      "get_brand_facts",
+      "claimlens.answer"
+    ],
+    "trace_id": "36e5f2a6b53844b2bb7f7969392bd170"
+  }
+]

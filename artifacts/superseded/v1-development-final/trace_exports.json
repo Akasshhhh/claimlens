@@ -1,0 +1,388 @@
+[
+  {
+    "elapsed_seconds": 1.042,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "018cf3f7ef454ceb81baef9d21e2f3a9"
+  },
+  {
+    "elapsed_seconds": 1.113,
+    "observation_count": 3,
+    "observation_names": [
+      "model-turn-1",
+      "get_brand_facts",
+      "claimlens.answer"
+    ],
+    "trace_id": "040a98f5e9bc4f84a878716c3403e47e"
+  },
+  {
+    "elapsed_seconds": 1.233,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "043ea53335af41a3ae93d2cad80e7a40"
+  },
+  {
+    "elapsed_seconds": 1.129,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "047ec78882124caa9c39aa9eadf4ff14"
+  },
+  {
+    "elapsed_seconds": 2.118,
+    "observation_count": 1,
+    "observation_names": [
+      "claimlens.answer"
+    ],
+    "trace_id": "06b3f621fb6a4738b66dcb67956b7925"
+  },
+  {
+    "elapsed_seconds": 3.293,
+    "observation_count": 1,
+    "observation_names": [
+      "claimlens.answer"
+    ],
+    "trace_id": "0bc2932f7f0046b6b21f8df7bc790e5a"
+  },
+  {
+    "elapsed_seconds": 1.271,
+    "observation_count": 3,
+    "observation_names": [
+      "model-turn-1",
+      "get_brand_facts",
+      "claimlens.answer"
+    ],
+    "trace_id": "103f3d2bed2f4499ad81b963ad554b1f"
+  },
+  {
+    "elapsed_seconds": 1.32,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "18d4fe7ef5754c4cb041090f9118d303"
+  },
+  {
+    "elapsed_seconds": 2.242,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "1ae0ba9002874fe48b1051c6f2913916"
+  },
+  {
+    "elapsed_seconds": 2.111,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "1c09c21044664ce3ac45c056a663de66"
+  },
+  {
+    "elapsed_seconds": 1.187,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "24d04d497e5f466a871d6e71c5d1612f"
+  },
+  {
+    "elapsed_seconds": 1.215,
+    "observation_count": 1,
+    "observation_names": [
+      "claimlens.answer"
+    ],
+    "trace_id": "33929e2eb620468dbda64820fa80f750"
+  },
+  {
+    "elapsed_seconds": 1.201,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "355c92523a7e4ee4a1c4dab26a8051d6"
+  },
+  {
+    "elapsed_seconds": 1.208,
+    "observation_count": 1,
+    "observation_names": [
+      "claimlens.answer"
+    ],
+    "trace_id": "3c70a4205cc84cec907adcadea6c3c64"
+  },
+  {
+    "elapsed_seconds": 2.147,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "3cf37a02e3844a9fbe266ec887c67822"
+  },
+  {
+    "elapsed_seconds": 1.122,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "49d4f5dacc064a72a9275bbfacdf6de9"
+  },
+  {
+    "elapsed_seconds": 1.081,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "4a43edf54c634e8b8a70218f45177154"
+  },
+  {
+    "elapsed_seconds": 1.128,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "4c67d6e99d054d5ca6c8347aec41f6a0"
+  },
+  {
+    "elapsed_seconds": 1.222,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "57912ce105cd46a98d63031ed1e3b62f"
+  },
+  {
+    "elapsed_seconds": 1.355,
+    "observation_count": 3,
+    "observation_names": [
+      "model-turn-1",
+      "get_brand_facts",
+      "claimlens.answer"
+    ],
+    "trace_id": "628363fe3b9e452581a91ef5a5f89a35"
+  },
+  {
+    "elapsed_seconds": 1.268,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "6698fc898b6543b9a593042005aaf333"
+  },
+  {
+    "elapsed_seconds": 2.373,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "71fa1496528f4b4794ed2dc5ca7b70e0"
+  },
+  {
+    "elapsed_seconds": 1.146,
+    "observation_count": 3,
+    "observation_names": [
+      "model-turn-1",
+      "get_brand_facts",
+      "claimlens.answer"
+    ],
+    "trace_id": "8b713c607590426dacdb5302eb02aa47"
+  },
+  {
+    "elapsed_seconds": 1.196,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "8e423206995e4fa199f133e8695ad76b"
+  },
+  {
+    "elapsed_seconds": 1.243,
+    "observation_count": 1,
+    "observation_names": [
+      "claimlens.answer"
+    ],
+    "trace_id": "92fc961f156541dc80c761ceddda491e"
+  },
+  {
+    "elapsed_seconds": 1.418,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "961610b8ca2e4ba39ef8274be2e93a20"
+  },
+  {
+    "elapsed_seconds": 3.259,
+    "observation_count": 3,
+    "observation_names": [
+      "model-turn-1",
+      "get_brand_facts",
+      "claimlens.answer"
+    ],
+    "trace_id": "9a14539dde2b4f8090dbfd92b108f428"
+  },
+  {
+    "elapsed_seconds": 1.141,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "a0053d848cc0446d9039f9e7bd4cea8b"
+  },
+  {
+    "elapsed_seconds": 1.106,
+    "observation_count": 3,
+    "observation_names": [
+      "model-turn-1",
+      "get_brand_facts",
+      "claimlens.answer"
+    ],
+    "trace_id": "bc304966dff14abf801c63991f2aa342"
+  },
+  {
+    "elapsed_seconds": 1.107,
+    "observation_count": 1,
+    "observation_names": [
+      "claimlens.answer"
+    ],
+    "trace_id": "c19e374f27a34d6ca12341ff229554d0"
+  },
+  {
+    "elapsed_seconds": 1.156,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "c6e2336fa5dc4ce2bf4160d10699709a"
+  },
+  {
+    "elapsed_seconds": 1.336,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "c8039ceb2c7345dba9788ed4990422cf"
+  },
+  {
+    "elapsed_seconds": 1.293,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "cd48d6be834a4deabf07beac1bc522d9"
+  },
+  {
+    "elapsed_seconds": 1.571,
+    "observation_count": 1,
+    "observation_names": [
+      "claimlens.answer"
+    ],
+    "trace_id": "d61c83b2d53446a1bd870eb4dffc8a63"
+  },
+  {
+    "elapsed_seconds": 1.22,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "ddf2019d73394ec2881d077188c5ecc5"
+  },
+  {
+    "elapsed_seconds": 1.554,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "ec49bc25bc9146db872afe2ce8159b69"
+  },
+  {
+    "elapsed_seconds": 1.117,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "ed60e987126645f4b75997137e4c00d2"
+  },
+  {
+    "elapsed_seconds": 1.865,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "ef3796f707c64f0cb91592b9c5be710d"
+  },
+  {
+    "elapsed_seconds": 1.17,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "fbe4174163e645aba2f803c2b05dd5b1"
+  },
+  {
+    "elapsed_seconds": 1.235,
+    "observation_count": 3,
+    "observation_names": [
+      "get_brand_facts",
+      "model-turn-1",
+      "claimlens.answer"
+    ],
+    "trace_id": "fe5149fcd3f4471d815a74d47a632f7e"
+  }
+]

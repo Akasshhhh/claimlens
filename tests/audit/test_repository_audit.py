@@ -89,7 +89,7 @@ def test_gold_is_joined_after_inference_and_not_imported_by_agent() -> None:
 
 
 def test_check_reports_redact_gold_derived_quality_fields() -> None:
-    for artifact in ("v1-check-final", "v2-check-final"):
+    for artifact in ("v1-check-corrected-final", "v2-check-corrected-final"):
         report = json.loads((ROOT / "artifacts" / artifact / "report.json").read_text(encoding="utf-8"))
         metrics = report["metrics"]
         assert report["labeled"] is False
