@@ -10,7 +10,7 @@ permissions:
 jobs:
   offline:
     name: Offline tests, verification, and report
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,7 +35,7 @@ jobs:
 
   postgres:
     name: PostgreSQL API integration
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16
@@ -68,7 +68,7 @@ jobs:
 
   docker:
     name: Docker build and container smoke tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Build image
