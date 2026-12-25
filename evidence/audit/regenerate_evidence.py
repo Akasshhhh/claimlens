@@ -428,7 +428,14 @@ def _manifest_paths(previous: dict[str, Any]) -> list[str]:
     # The audit snapshot reports the manifest's state and therefore cannot be
     # hashed inside that same manifest without creating a self-reference.
     paths.discard("evidence/audit/current-audit.json")
-    return sorted(path for path in paths if (ROOT / path).is_file())
+    # Python bytecode caches are local artifacts and never part of evidence.
+    return sorted(
+        path
+        for path in paths
+        if (ROOT / path).is_file()
+        and "__pycache__" not in Path(path).parts
+        and not path.endswith(".pyc")
+    )
 
 
 def _manifest(summary: dict[str, Any], comparison: dict[str, Any]) -> dict[str, Any]:

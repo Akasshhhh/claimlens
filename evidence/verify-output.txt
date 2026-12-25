@@ -574,7 +574,7 @@
     }
   ],
   "manifest": {
-    "entries": 295,
+    "entries": 291,
     "status": "verified"
   },
   "status": "verified"

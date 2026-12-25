@@ -1272,16 +1272,6 @@
       "sha256": "826655a6e10abbee0a3881af0eaa6b77d5aa808b3825f36b3b2d6ace93dc47a0"
     },
     {
-      "bytes": 18847,
-      "path": "evidence/analysis/__pycache__/analyze_v1.cpython-312.pyc",
-      "sha256": "cf6d71c504b0907a4c5c8cb75f6d8b06df730e6c1c7f149ff4f1d4a898f4718c"
-    },
-    {
-      "bytes": 25243,
-      "path": "evidence/analysis/__pycache__/v1_development_final_turn_gated_analysis.cpython-312.pyc",
-      "sha256": "634a7ed8dee7a108c1ea0667a7aee1cb16c502509584e707d3601832b9512410"
-    },
-    {
       "bytes": 15499,
       "path": "evidence/analysis/analyze_v1.py",
       "sha256": "b0ea589c77e394983a8dd197cc0981a9a3598dfdc0a1b6635c4313e9eda79e21"
@@ -1312,19 +1302,9 @@
       "sha256": "8d1d845520b4ad040a3f1d350a4675be3748dc50a4bec4bb5078ab2831a1d9d4"
     },
     {
-      "bytes": 28579,
-      "path": "evidence/audit/__pycache__/regenerate_evidence.cpython-312.pyc",
-      "sha256": "034172ac8bde88da94363fc953658d4d9c73ad76980b5c6f637df609a2f3d1be"
-    },
-    {
-      "bytes": 24405,
-      "path": "evidence/audit/__pycache__/repository_audit.cpython-312.pyc",
-      "sha256": "f0410a8e57dd2d122340b00dc5e5e9da018d9bffedc2341cce83bdb4d73b750c"
-    },
-    {
-      "bytes": 23935,
+      "bytes": 24130,
       "path": "evidence/audit/regenerate_evidence.py",
-      "sha256": "e5133248c4da2797282e6cc759e744edf88efa8f0707f54218307a4acffe7248"
+      "sha256": "a06c111db688bcea89e6f77381ca6700ca177be1680e8bc88cf15cd03ff6a6a4"
     },
     {
       "bytes": 20172,
@@ -1364,7 +1344,7 @@
     {
       "bytes": 25528,
       "path": "evidence/final-run-summary.json",
-      "sha256": "52ddb8a9d0a7cd3dff516f6c9f0f29c1840673d7d7dfa2c77271678e68288882"
+      "sha256": "a495862ebed14fb4352eb1bfe3fb9ffb37c5192072ed40e2000d27d231040f1f"
     },
     {
       "bytes": 247,
@@ -1444,7 +1424,7 @@
     {
       "bytes": 22520,
       "path": "evidence/submission/final-provenance.json",
-      "sha256": "eda0290157ba16d948e52ff5b0cde28aff3ae02ed38cb281461230871405b5cd"
+      "sha256": "6f3dc7ef7a5ba198e657f6557e28dc28945f452122546b779c27c108e35beb90"
     },
     {
       "bytes": 25887,
@@ -1494,7 +1474,7 @@
     {
       "bytes": 15640,
       "path": "evidence/verify-output.txt",
-      "sha256": "b6f54914d3a842541a6dc91cd85287f0acc24c1aa1e7868233afe76ec0ea0765"
+      "sha256": "0b45fee2f2391e5c06cba6f5faf6e8b81af85340eae8d65f3db5142627f0face"
     },
     {
       "bytes": 2937,
@@ -1513,7 +1493,7 @@
     "v2-check": "2f8469ef-e735-4eee-bb01-9b9a8dff7865",
     "v2-development": "4ade6dff-2f02-40b3-8b25-72985c0ca141"
   },
-  "generated_for_commit": "925666a29b2ab9b76c76546b0ed3bf8bb10169dc",
+  "generated_for_commit": "ce70ab7b427c3ad809aa58aa9095c3d292fc7974",
   "historical_status": {
     "artifact_policy": "Only the four final artifact directories named by final_runs feed final-run-summary.json and v1-v2-final-comparison.json. Superseded/diagnostic evidence is preserved under artifacts/superseded/.",
     "superseded_evidence": {
