@@ -208,3 +208,24 @@ async def test_bounded_provider_maps_raw_timeout() -> None:
 
     with pytest.raises(TimeoutError):
         await provider.complete([], [])
+
+
+@pytest.mark.asyncio
+async def test_executor_timeout_is_terminal_after_one_bounded_retry() -> None:
+    class AlwaysSlowProvider:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        async def complete(self, messages, tools):
+            self.calls += 1
+            await asyncio.sleep(1)
+
+    provider = AlwaysSlowProvider()
+    executor = AsyncExecutor(provider, EmptyFactStore(), request_timeout=0.005, retry_delay=0)
+
+    outcomes = await executor.run([_input("A01")])
+
+    assert outcomes[0].status == "error"
+    assert outcomes[0].error_type == "provider_timeout"
+    assert outcomes[0].claims == []
+    assert provider.calls == 2

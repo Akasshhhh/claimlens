@@ -539,7 +539,7 @@ def _retryable(exc: BaseException) -> bool:
     if isinstance(exc, (ProviderTimeoutError, asyncio.TimeoutError, TimeoutError, ProviderTransientError)):
         return True
     status = getattr(exc, "status_code", getattr(exc, "status", None))
-    if status == 429:
+    if status == 429 or (isinstance(status, int) and status >= 500):
         return True
     return "rate" in type(exc).__name__.lower() and "limit" in type(exc).__name__.lower()
 

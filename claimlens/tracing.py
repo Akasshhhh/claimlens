@@ -13,14 +13,9 @@ import urllib.parse
 import urllib.request
 import uuid
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from typing import Any
 
-from dotenv import load_dotenv
-
 from .contracts import AgentInput, Tracer
-
-load_dotenv(dotenv_path=Path(__file__).resolve().parent.parent / ".env")
 
 
 def _now() -> str:

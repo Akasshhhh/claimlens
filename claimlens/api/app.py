@@ -166,7 +166,6 @@ def _default_agent(agent_version: AgentVersion, cache: dict[str, Any]) -> Any:
     if agent_version in cache:
         return cache[agent_version]
     try:
-        from agent.core import ClaimAgent
         from claimlens.loaders import CsvFactStore
         from providers.openai import OpenAIProvider
         from runner.executor import AsyncExecutor

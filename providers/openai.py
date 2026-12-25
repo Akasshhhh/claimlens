@@ -73,6 +73,10 @@ class OpenAIProvider:
         self._client = client or openai.AsyncOpenAI(
             api_key=self.api_key,
             timeout=self.request_timeout,
+            # The agent owns the explicit per-turn retry policy.  The SDK's
+            # default hidden retries would add extra HTTP attempts inside one
+            # provider attempt and undermine that budget.
+            max_retries=0,
         )
 
     @property
@@ -101,7 +105,7 @@ class OpenAIProvider:
 
         try:
             # Do not add temperature: reasoning models reject it and the
-            # assessment requires the explicit low reasoning setting.
+            # explicit low reasoning setting is part of the protocol.
             return await self._client.chat.completions.create(
                 model=self.model,
                 messages=messages,

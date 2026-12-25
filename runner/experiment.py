@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import argparse
 import asyncio
-import hashlib
 import json
 import re
 import subprocess
@@ -14,7 +14,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-from agent.core import ClaimAgent
 from claimlens.contracts import (
     DATASET_VERSION,
     EVALUATOR_VERSION,
@@ -23,13 +22,28 @@ from claimlens.contracts import (
     AnswerOutcome,
     Tracer,
 )
-from claimlens.loaders import csv_hashes, load_answers, load_facts, load_gold, sha256_file
-from claimlens.tracing import LangfuseTracer, NoOpTracer, observation_window
+from claimlens.loaders import csv_hashes, load_answers, load_gold, sha256_file
+from claimlens.tracing import LangfuseTracer, observation_window
 from harness.evaluator import EvaluationResult, evaluate_split
 from harness.reports import write_report
 from providers.openai import OpenAIProvider
 
 from .executor import AsyncExecutor
+
+
+_ARTIFACT_LABEL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+
+
+def _artifact_directory(output_root: Path, label: str) -> Path:
+    """Resolve one safe artifact directory strictly inside ``output_root``."""
+
+    if not isinstance(label, str) or not _ARTIFACT_LABEL.fullmatch(label) or label in {".", ".."}:
+        raise ValueError("artifact_label must be a simple safe directory name")
+    root = output_root.resolve()
+    directory = (output_root / label).resolve()
+    if directory.parent != root:
+        raise ValueError("artifact_label must resolve directly inside the artifact root")
+    return directory
 
 
 def _now() -> str:
@@ -326,6 +340,8 @@ async def run_split(
     root = Path(__file__).resolve().parent.parent
     data_root = Path(data_dir or root)
     output_root = Path(artifact_dir or (root / "artifacts"))
+    if artifact_label is not None:
+        _artifact_directory(output_root, artifact_label)
     output_root.mkdir(parents=True, exist_ok=True)
     answers = load_answers(data_root / "answers.csv", split=split)
     if answer_ids is not None:
@@ -434,7 +450,7 @@ async def run_split(
                 await recorder.score(first_trace, name="aggregate_joint_f1", value=result.metrics.joint_f1 or 0.0, metadata={"run_id": run_id})
 
     label = artifact_label or f"{agent_version}-{split}-{run_id}"
-    directory = output_root / label
+    directory = _artifact_directory(output_root, label)
     directory.mkdir(parents=True, exist_ok=True)
     trace_ids = sorted({outcome.trace_id for outcome in outcomes if outcome.trace_id})
     metadata.update(
@@ -523,4 +539,51 @@ async def run_split(
     }
 
 
-__all__ = ["RecordingTracer", "run_split"]
+def _cli_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Run one ClaimLens live split and save artifacts.")
+    parser.add_argument("--agent-version", choices=("v1", "v2"), required=True)
+    parser.add_argument("--split", choices=("development", "check"), required=True)
+    parser.add_argument("--artifact-label", default=None)
+    parser.add_argument("--data-dir", default=None)
+    parser.add_argument("--artifact-dir", default=None)
+    parser.add_argument("--answer-id", action="append", default=None)
+    parser.add_argument("--supersedes", default=None)
+    parser.add_argument("--supersedes-reason", default=None)
+    parser.add_argument(
+        "--no-verify-traces",
+        action="store_true",
+        help="Skip remote Langfuse trace verification (use only for controlled local experiments).",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _cli_parser().parse_args(argv)
+    result = asyncio.run(
+        run_split(
+            args.agent_version,
+            args.split,
+            data_dir=args.data_dir,
+            artifact_dir=args.artifact_dir,
+            artifact_label=args.artifact_label,
+            answer_ids=args.answer_id,
+            verify_traces=not args.no_verify_traces,
+            supersedes=args.supersedes,
+            supersedes_reason=args.supersedes_reason,
+        )
+    )
+    summary = {
+        key: result.get(key)
+        for key in ("run_id", "status", "split", "agent_version", "artifact_dir", "counts", "metrics")
+    }
+    summary["trace_verification_error"] = result.get("trace_verification_error")
+    print(json.dumps(summary, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+
+__all__ = ["RecordingTracer", "main", "run_split"]
+
