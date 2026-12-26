@@ -1344,7 +1344,7 @@
     {
       "bytes": 25528,
       "path": "evidence/final-run-summary.json",
-      "sha256": "a495862ebed14fb4352eb1bfe3fb9ffb37c5192072ed40e2000d27d231040f1f"
+      "sha256": "9381d022105d973a51a0b73154731a3bb81798d35562d60d5b85fb489ce4ca9a"
     },
     {
       "bytes": 247,
@@ -1409,7 +1409,7 @@
     {
       "bytes": 1305,
       "path": "evidence/pytest-output.txt",
-      "sha256": "b81899c76264260250a165d35e2ae790ef93d9503b190d0792f5b4a682a04e6e"
+      "sha256": "23f37622f86bf52311e27cb0c0865d431077f5e0efd83716703eb21ff40dbece"
     },
     {
       "bytes": 2071,
@@ -1424,7 +1424,7 @@
     {
       "bytes": 22520,
       "path": "evidence/submission/final-provenance.json",
-      "sha256": "6f3dc7ef7a5ba198e657f6557e28dc28945f452122546b779c27c108e35beb90"
+      "sha256": "bc68992756d3752bb70eca5fa529c8ce4d4c2329c69ff0b3e47ece7b692568cf"
     },
     {
       "bytes": 25887,
@@ -1493,7 +1493,7 @@
     "v2-check": "2f8469ef-e735-4eee-bb01-9b9a8dff7865",
     "v2-development": "4ade6dff-2f02-40b3-8b25-72985c0ca141"
   },
-  "generated_for_commit": "ce70ab7b427c3ad809aa58aa9095c3d292fc7974",
+  "generated_for_commit": "6af5da71df0404628abcb8b589f7587001def12c",
   "historical_status": {
     "artifact_policy": "Only the four final artifact directories named by final_runs feed final-run-summary.json and v1-v2-final-comparison.json. Superseded/diagnostic evidence is preserved under artifacts/superseded/.",
     "superseded_evidence": {

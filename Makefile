@@ -1,7 +1,7 @@
 PYTHON ?= .venv/bin/python
 PIP ?= .venv/bin/pip
 
-.PHONY: install test lint run verify hash report
+.PHONY: install test lint run doctor verify hash report
 
 install:
 	python3 -m venv .venv
@@ -16,6 +16,9 @@ lint:
 
 run:
 	$(PYTHON) -m uvicorn claimlens.api.app:app --host 127.0.0.1 --port 8000
+
+doctor:
+	$(PYTHON) -m claimlens.tools.preflight
 
 verify:
 	$(PYTHON) -m claimlens.runner.verify

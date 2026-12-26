@@ -214,10 +214,15 @@ make report
 PYTHONPATH=. .venv/bin/python evidence/audit/repository_audit.py
 ```
 
-Live reruns require the local CSV inputs in the repository root (or `CLAIMLENS_DATA_DIR`) and sourced credentials. They write new artifact directories under `artifacts/` and never overwrite canonical runs:
+Live reruns require the local CSV inputs in the repository root (or `CLAIMLENS_DATA_DIR`) and sourced credentials. Run the readiness check first (it validates CSV hashes and the OpenAI key without model inference), then launch new artifact directories; canonical runs are never overwritten:
 
 ```bash
 set -a; . ./.env; set +a
+make doctor
+
+# optional one-answer latency/token probe (uses model inference):
+.venv/bin/python -m claimlens.tools.preflight --probe A02 --probe-version v2
+
 .venv/bin/python -m runner.experiment \
   --agent-version v1 --split development \
   --artifact-label v1-development-repeat1

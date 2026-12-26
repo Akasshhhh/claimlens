@@ -155,19 +155,27 @@ class RecordingTracer(Tracer):
     async def provider_attempt(self, trace_id: str | None, **kwargs: Any) -> None:
         """Store request lifecycle diagnostics without sending raw prompts."""
 
-        self.events.append(
-            {
-                "kind": "provider_attempt",
-                "trace_id": trace_id,
-                "phase": kwargs.get("phase"),
-                "turn": kwargs.get("turn"),
-                "attempt": kwargs.get("attempt"),
-                "error_type": kwargs.get("error_type"),
-                "error_message": str(kwargs.get("error_message", ""))[:500]
-                if kwargs.get("error_message")
-                else None,
-            }
-        )
+        row: dict[str, Any] = {
+            "kind": "provider_attempt",
+            "trace_id": trace_id,
+            "phase": kwargs.get("phase"),
+            "turn": kwargs.get("turn"),
+            "attempt": kwargs.get("attempt"),
+            "error_type": kwargs.get("error_type"),
+            "error_message": str(kwargs.get("error_message", ""))[:500]
+            if kwargs.get("error_message")
+            else None,
+        }
+        for key in (
+            "duration_ms",
+            "prompt_tokens",
+            "completion_tokens",
+            "total_tokens",
+            "reasoning_tokens",
+        ):
+            if kwargs.get(key) is not None:
+                row[key] = kwargs[key]
+        self.events.append(row)
 
     async def answer_diagnostics(self, trace_id: str | None, **kwargs: Any) -> None:
         self.events.append(

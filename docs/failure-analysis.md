@@ -77,6 +77,12 @@ These changes do not mutate any saved artifact or rerun a model:
    retry then success, terminal timeout after two attempts, 429 retry,
    non-retryable auth/malformed output, 5xx retryability, executor timeout
    isolation, and the client's zero hidden-retry setting.
+6. **Preflight and per-attempt telemetry.** `make doctor` validates local CSV
+   hashes and the OpenAI key without inference (and can optionally probe one
+   answer for latency/token usage). Future runs record per-attempt
+   `duration_ms`, prompt/completion/total tokens, and reasoning tokens in
+   sanitized exchange logs so any remaining timeout can be attributed to
+   generation latency versus queueing.
 
 ## What remains unknown
 
@@ -94,6 +100,7 @@ canonical artifacts):
 
 ```bash
 set -a; . ./.env; set +a
+make doctor
 .venv/bin/python -m runner.experiment \
   --agent-version v1 --split development \
   --artifact-label v1-development-repeat1

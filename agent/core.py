@@ -544,6 +544,31 @@ def _retryable(exc: BaseException) -> bool:
     return "rate" in type(exc).__name__.lower() and "limit" in type(exc).__name__.lower()
 
 
+def _usage_tokens(response: Any) -> dict[str, int]:
+    """Return only integer token-usage counters from a provider response."""
+
+    usage = _get(response, "usage")
+    if usage is None:
+        return {}
+    result: dict[str, int] = {}
+    for source, target in (
+        ("prompt_tokens", "prompt_tokens"),
+        ("input_tokens", "prompt_tokens"),
+        ("completion_tokens", "completion_tokens"),
+        ("output_tokens", "completion_tokens"),
+        ("total_tokens", "total_tokens"),
+    ):
+        value = _get(usage, source)
+        if isinstance(value, int) and not isinstance(value, bool) and target not in result:
+            result[target] = value
+    details = _get(usage, "completion_tokens_details") or _get(usage, "output_tokens_details")
+    if details is not None:
+        reasoning = _get(details, "reasoning_tokens")
+        if isinstance(reasoning, int) and not isinstance(reasoning, bool):
+            result["reasoning_tokens"] = reasoning
+    return result
+
+
 class ClaimAgent:
     """A bounded provider loop that returns one terminal answer outcome."""
 
@@ -641,16 +666,20 @@ class ClaimAgent:
                 attempt=attempt + 1,
                 metadata=metadata,
             )
+            attempt_started = time.perf_counter()
             try:
                 response = await asyncio.wait_for(
                     self.provider.complete(messages, tools), timeout=self.request_timeout
                 )
+                duration_ms = round((time.perf_counter() - attempt_started) * 1000, 3)
                 await self._trace(
                     "provider_attempt",
                     trace_id,
                     phase="success",
                     turn=turn_number,
                     attempt=attempt + 1,
+                    duration_ms=duration_ms,
+                    **_usage_tokens(response),
                     metadata=metadata,
                 )
                 return response
@@ -664,6 +693,7 @@ class ClaimAgent:
                     attempt=attempt + 1,
                     error_type=type(exc).__name__,
                     error_message=str(exc),
+                    duration_ms=round((time.perf_counter() - attempt_started) * 1000, 3),
                     metadata=metadata,
                 )
                 if attempt + 1 < MAX_ATTEMPTS_PER_TURN:
@@ -682,6 +712,7 @@ class ClaimAgent:
                     attempt=attempt + 1,
                     error_type=type(exc).__name__,
                     error_message=str(exc),
+                    duration_ms=round((time.perf_counter() - attempt_started) * 1000, 3),
                     metadata=metadata,
                 )
                 raise _AgentError("provider_failure", f"provider authentication failed: {exc}") from exc
@@ -695,6 +726,7 @@ class ClaimAgent:
                     attempt=attempt + 1,
                     error_type=type(exc).__name__,
                     error_message=str(exc),
+                    duration_ms=round((time.perf_counter() - attempt_started) * 1000, 3),
                     metadata=metadata,
                 )
                 if _retryable(exc) and attempt + 1 < MAX_ATTEMPTS_PER_TURN:

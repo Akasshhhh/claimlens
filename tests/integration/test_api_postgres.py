@@ -291,6 +291,16 @@ class _StubProvider:
             "A02": ["timeout", "timeout"],
         }
 
+    @staticmethod
+    def _with_usage(payload: dict[str, Any]) -> dict[str, Any]:
+        payload["usage"] = {
+            "prompt_tokens": 11,
+            "completion_tokens": 7,
+            "total_tokens": 18,
+            "completion_tokens_details": {"reasoning_tokens": 2},
+        }
+        return payload
+
     async def complete(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]]) -> Any:
         answer_id = messages[1]["content"].splitlines()[0].split(": ", 1)[1]
         index = self.calls.get(answer_id, 0)
@@ -301,7 +311,7 @@ class _StubProvider:
         if action == "timeout":
             raise ProviderTimeoutError("simulated timeout")
         if action == "tool":
-            return {
+            return self._with_usage({
                 "choices": [
                     {
                         "message": {
@@ -319,7 +329,7 @@ class _StubProvider:
                         }
                     }
                 ]
-            }
+            })
         claim = {
             "claim_id": f"{answer_id}:0:{len(self.text)}",
             "start_char": 0,
@@ -329,7 +339,7 @@ class _StubProvider:
             "fact_ids": ["testbrand.mini.battery"],
             "reason": "The catalogue states 5 hours of battery.",
         }
-        return {
+        return self._with_usage({
             "choices": [
                 {
                     "message": {
@@ -338,7 +348,7 @@ class _StubProvider:
                     }
                 }
             ]
-        }
+        })
 
 
 class _RealRunnerWithStubProvider:
@@ -426,6 +436,31 @@ def test_configured_end_to_end_classify_and_run_with_fake_provider_and_postgres(
     assert body["answer_results"][1]["error_type"] == "provider_timeout"
     assert body["answer_results"][1]["claims"] == []
     assert body["metrics"] == payload["metrics"]
+
+    exchanges = [
+        json.loads(line)
+        for line in (artifact_dir / "e2e-run" / "exchanges.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    successes = [
+        event
+        for event in exchanges
+        if event.get("kind") == "provider_attempt" and event.get("phase") == "success"
+    ]
+    assert successes
+    assert all(isinstance(event.get("duration_ms"), (int, float)) for event in successes)
+    assert successes[0]["prompt_tokens"] == 11
+    assert successes[0]["completion_tokens"] == 7
+    assert successes[0]["reasoning_tokens"] == 2
+    timeouts = [
+        event
+        for event in exchanges
+        if event.get("kind") == "provider_attempt"
+        and event.get("phase") == "error"
+        and event.get("error_type") == "ProviderTimeoutError"
+    ]
+    assert len(timeouts) == 2
+    assert all(isinstance(event.get("duration_ms"), (int, float)) for event in timeouts)
 
 
 def _csv_store(data_dir: Path):

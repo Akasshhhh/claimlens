@@ -1,6 +1,6 @@
 .venv/bin/python -m pytest -q
-..........................................ssss.......................... [ 59%]
-.....................ss...........................                       [100%]
+..........................................ssss.......................... [ 56%]
+..........................ss...........................                  [100%]
 =============================== warnings summary ===============================
 .venv/lib/python3.12/site-packages/starlette/testclient.py:40
   /Users/akash/Desktop/kasparro-assessment/.venv/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
@@ -13,6 +13,6 @@ SKIPPED [1] tests/api/test_api.py:204: DATABASE_URL is not configured
 SKIPPED [1] tests/api/test_api.py:244: DATABASE_URL is not configured
 SKIPPED [1] tests/api/test_api.py:300: DATABASE_URL is not configured
 SKIPPED [1] tests/integration/test_api_postgres.py:96: DATABASE_URL is not configured
-SKIPPED [1] tests/integration/test_api_postgres.py:366: DATABASE_URL is not configured
-116 passed, 6 skipped, 1 warning in 1.27s
+SKIPPED [1] tests/integration/test_api_postgres.py:376: DATABASE_URL is not configured
+121 passed, 6 skipped, 1 warning in 1.22s
 exit=0
