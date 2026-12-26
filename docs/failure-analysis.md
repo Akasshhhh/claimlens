@@ -78,11 +78,18 @@ These changes do not mutate any saved artifact or rerun a model:
    non-retryable auth/malformed output, 5xx retryability, executor timeout
    isolation, and the client's zero hidden-retry setting.
 6. **Preflight and per-attempt telemetry.** `make doctor` validates local CSV
-   hashes and the OpenAI key without inference (and can optionally probe one
-   answer for latency/token usage). Future runs record per-attempt
-   `duration_ms`, prompt/completion/total tokens, and reasoning tokens in
-   sanitized exchange logs so any remaining timeout can be attributed to
-   generation latency versus queueing.
+   hashes and the configured OpenRouter or OpenAI credential without inference
+   (and can optionally probe one answer for latency/token usage). Future runs
+   record per-attempt `duration_ms`, prompt/completion/total tokens, and
+   reasoning tokens in sanitized exchange logs so any remaining timeout can be
+   attributed to generation latency versus queueing.
+7. **OpenRouter configuration.** `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`
+   (default `openai/gpt-5-mini`), and `OPENROUTER_BASE_URL` select OpenRouter's
+   OpenAI-compatible endpoint; direct `OPENAI_*` variables remain supported.
+   Run metadata records the resolved `provider`, `model`, and `base_url` so a
+   gateway run cannot be mistaken for a direct-provider artifact. OpenRouter
+   is a separate provider path; its artifacts must be stored in new
+   directories and disclosed as such.
 
 ## What remains unknown
 

@@ -7,8 +7,26 @@ import pytest
 
 import providers.openai as openai_provider_module
 from claimlens.contracts import AgentInput
-from providers.openai import OpenAIProvider
+from providers.openai import OpenAIProvider, resolve_provider_config
 from runner.executor import AsyncExecutor
+
+
+PROVIDER_ENV_NAMES = (
+    "OPENROUTER_API_KEY",
+    "OPENROUTER_MODEL",
+    "OPENROUTER_BASE_URL",
+    "OPENAI_API_KEY",
+    "OPENAI_MODEL",
+    "OPENAI_BASE_URL",
+    "LLM_PROVIDER",
+    "OPENAI_PROVIDER_NAME",
+)
+
+
+@pytest.fixture(autouse=True)
+def clear_provider_env(monkeypatch) -> None:
+    for name in PROVIDER_ENV_NAMES:
+        monkeypatch.delenv(name, raising=False)
 
 
 class FakeCompletions:
@@ -261,3 +279,72 @@ def test_retryable_accepts_transient_server_status_but_not_client_errors() -> No
 
     assert _retryable(ServerError()) is True
     assert _retryable(BadRequestError()) is False
+
+
+def test_openrouter_env_resolves_base_url_provider_and_model(monkeypatch) -> None:
+    # Resolution is tested through explicit environment mapping; no network
+    # or real credential is involved.
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-test-key")
+    monkeypatch.setenv("OPENROUTER_MODEL", "openai/gpt-5-mini")
+    monkeypatch.setenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+
+    config = resolve_provider_config()
+    assert config == {
+        "api_key": "or-test-key",
+        "model": "openai/gpt-5-mini",
+        "base_url": "https://openrouter.ai/api/v1",
+        "provider_name": "openrouter",
+    }
+
+
+def test_explicit_arguments_override_ambient_provider_env(monkeypatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-test-key")
+    monkeypatch.setenv("OPENROUTER_MODEL", "openai/gpt-5-mini")
+    monkeypatch.setenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+
+    config = resolve_provider_config(api_key="direct-key", model="o4-mini")
+    assert config == {
+        "api_key": "direct-key",
+        "model": "o4-mini",
+        "base_url": None,
+        "provider_name": "openai",
+    }
+
+
+def test_openrouter_client_construction_records_base_url_and_no_hidden_retries(
+    monkeypatch,
+) -> None:
+    captured: dict[str, object] = {}
+
+    def fake_client(**kwargs):
+        captured.update(kwargs)
+        return object()
+
+    monkeypatch.setattr(openai_provider_module.openai, "AsyncOpenAI", fake_client)
+    provider = OpenAIProvider(
+        api_key="or-test-key",
+        model="openai/gpt-5-mini",
+        base_url="https://openrouter.ai/api/v1",
+    )
+
+    assert captured == {
+        "api_key": "or-test-key",
+        "timeout": 15.0,
+        "max_retries": 0,
+        "base_url": "https://openrouter.ai/api/v1",
+    }
+    assert provider.provider_name == "openrouter"
+    assert provider.settings["provider"] == "openrouter"
+    assert provider.settings["model"] == "openai/gpt-5-mini"
+    assert provider.settings["base_url"] == "https://openrouter.ai/api/v1"
+    assert "or-test-key" not in str(provider.settings)
+
+
+def test_legacy_openai_env_remains_supported(monkeypatch) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "oa-test-key")
+    monkeypatch.setenv("OPENAI_MODEL", "gpt-5-mini-2025-08-07")
+    provider = OpenAIProvider(client=object())
+    assert provider.provider_name == "openai"
+    assert provider.model == "gpt-5-mini-2025-08-07"
+    assert provider.base_url is None
+    assert "base_url" not in provider.settings

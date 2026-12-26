@@ -5,6 +5,8 @@ from .openai import (
     DEFAULT_REQUEST_TIMEOUT,
     OpenAIAdapter,
     OpenAIProvider,
+    OpenRouterProvider,
+    resolve_provider_config,
 )
 
 __all__ = [
@@ -12,4 +14,6 @@ __all__ = [
     "DEFAULT_REQUEST_TIMEOUT",
     "OpenAIAdapter",
     "OpenAIProvider",
+    "OpenRouterProvider",
+    "resolve_provider_config",
 ]

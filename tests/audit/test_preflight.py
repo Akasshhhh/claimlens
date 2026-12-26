@@ -9,6 +9,24 @@ import pytest
 from claimlens.tools import preflight
 
 
+PROVIDER_ENV_NAMES = (
+    "OPENROUTER_API_KEY",
+    "OPENROUTER_MODEL",
+    "OPENROUTER_BASE_URL",
+    "OPENAI_API_KEY",
+    "OPENAI_MODEL",
+    "OPENAI_BASE_URL",
+    "LLM_PROVIDER",
+    "OPENAI_PROVIDER_NAME",
+)
+
+
+@pytest.fixture(autouse=True)
+def clear_provider_env(monkeypatch) -> None:
+    for name in PROVIDER_ENV_NAMES:
+        monkeypatch.delenv(name, raising=False)
+
+
 def test_check_inputs_matches_manifest_and_reports_missing_and_mismatched(tmp_path: Path) -> None:
     (tmp_path / "evidence").mkdir()
     for name in preflight.REQUIRED_CSVS:
@@ -65,6 +83,76 @@ def test_check_openai_sanitizes_unexpected_errors(monkeypatch) -> None:
     result = preflight.check_openai()
     assert result["status"] == "error"
     assert "sk-secret-value" not in json.dumps(result)
+
+
+def test_check_provider_supports_openrouter_environment(monkeypatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-secret-key")
+    monkeypatch.setenv("OPENROUTER_MODEL", "openai/gpt-5-mini")
+    monkeypatch.setenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+    captured: dict[str, object] = {}
+    captured_http: dict[str, object] = {}
+
+    class FakeHttpResponse:
+        status_code = 200
+
+        def json(self):
+            return {"data": {"label": "test"}}
+
+    def fake_get(url, headers, timeout):
+        captured_http.update({"url": url, "headers": headers, "timeout": timeout})
+        return FakeHttpResponse()
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            captured.update(kwargs)
+            self.models = self
+
+        def list(self):
+            return SimpleNamespace(data=[SimpleNamespace(id="openai/gpt-5-mini")])
+
+    monkeypatch.setattr(preflight.httpx, "get", fake_get)
+    monkeypatch.setattr(preflight, "OpenAI", FakeClient)
+    result = preflight.check_provider()
+    assert result["status"] == "ok"
+    assert result["provider_name"] == "openrouter"
+    assert result["model"] == "openai/gpt-5-mini"
+    assert result["base_url"] == "https://openrouter.ai/api/v1"
+    assert captured_http == {
+        "url": "https://openrouter.ai/api/v1/key",
+        "headers": {"Authorization": "Bearer or-secret-key"},
+        "timeout": 12.0,
+    }
+    assert captured == {
+        "api_key": "or-secret-key",
+        "timeout": 12.0,
+        "max_retries": 0,
+        "base_url": "https://openrouter.ai/api/v1",
+    }
+    assert "or-secret-key" not in json.dumps(result)
+
+
+def test_check_provider_rejects_invalid_openrouter_key(monkeypatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-bad-key")
+    monkeypatch.setenv("OPENROUTER_MODEL", "openai/gpt-5-mini")
+    monkeypatch.setenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+
+    class FakeResponse:
+        status_code = 401
+
+        def json(self):
+            return {"error": {"code": 401, "message": "User not found."}}
+
+    monkeypatch.setattr(preflight.httpx, "get", lambda *args, **kwargs: FakeResponse())
+    monkeypatch.setattr(
+        preflight,
+        "OpenAI",
+        lambda **kwargs: (_ for _ in ()).throw(AssertionError("models list must not run")),
+    )
+    result = preflight.check_provider()
+    assert result["status"] == "failed"
+    assert result["http_status"] == 401
+    assert result["provider_name"] == "openrouter"
+    assert "or-bad-key" not in json.dumps(result)
 
 
 @pytest.mark.asyncio

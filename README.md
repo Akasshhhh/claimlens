@@ -162,10 +162,12 @@ The API is intentionally thin: routes validate HTTP input, call an injected/conf
 
 ```bash
 createdb claimlens
-cp .env.example .env   # set OPENAI_API_KEY, OPENAI_MODEL, DATABASE_URL, optional Langfuse keys
+cp .env.example .env   # set OPENROUTER_API_KEY (OpenRouter is the default), DATABASE_URL, optional Langfuse keys
 set -a; . ./.env; set +a
 make run               # uvicorn claimlens.api.app:app on 127.0.0.1:8000
 ```
+
+The default `.env.example` is configured for OpenRouter's OpenAI-compatible endpoint (`OPENROUTER_MODEL=openai/gpt-5-mini`, `OPENROUTER_BASE_URL=https://openrouter.ai/api/v1`). The provider adapter also accepts the legacy direct OpenAI variables (`OPENAI_API_KEY`, `OPENAI_MODEL`, optional `OPENAI_BASE_URL`); new run metadata records the actual provider name, model, and base URL. The four canonical artifacts remain the original direct-OpenAI runs.
 
 Endpoints:
 
@@ -214,7 +216,7 @@ make report
 PYTHONPATH=. .venv/bin/python evidence/audit/repository_audit.py
 ```
 
-Live reruns require the local CSV inputs in the repository root (or `CLAIMLENS_DATA_DIR`) and sourced credentials. Run the readiness check first (it validates CSV hashes and the OpenAI key without model inference), then launch new artifact directories; canonical runs are never overwritten:
+Live reruns require the local CSV inputs in the repository root (or `CLAIMLENS_DATA_DIR`) and sourced credentials. Run the readiness check first (it validates CSV hashes and the configured OpenRouter/OpenAI credential without model inference), then launch new artifact directories; canonical runs are never overwritten:
 
 ```bash
 set -a; . ./.env; set +a

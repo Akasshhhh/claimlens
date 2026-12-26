@@ -1,9 +1,10 @@
 """Preflight checks and single-answer latency probe for live ClaimLens runs.
 
 This command never writes artifacts.  ``make doctor`` verifies local CSV
-hashes and validates the configured OpenAI key without model inference; the
-optional ``--probe`` flag runs one answer through the real agent and reports
-per-attempt latency and token usage for diagnosing timeouts.
+hashes and validates the configured OpenRouter (or direct OpenAI) credential
+without model inference; the optional ``--probe`` flag runs one answer through
+the real agent and reports per-attempt latency and token usage for diagnosing
+timeouts.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+import httpx
 from dotenv import load_dotenv
 from openai import AuthenticationError, OpenAI
 
@@ -24,7 +26,7 @@ from agent.core import ClaimAgent, _usage_tokens
 from claimlens.contracts import AgentInput
 from claimlens.loaders import CsvFactStore, load_answers, sha256_file
 from claimlens.tracing import NoOpTracer
-from providers.openai import OpenAIProvider
+from providers.openai import OpenAIProvider, resolve_provider_config
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -71,39 +73,115 @@ def check_inputs(root: Path = ROOT) -> dict[str, Any]:
     return {"status": status, "missing": missing, "hash_mismatches": mismatched}
 
 
-def check_openai(*, timeout: float = 12.0) -> dict[str, Any]:
-    api_key = os.getenv("OPENAI_API_KEY", "")
-    model = os.getenv("OPENAI_MODEL", "")
-    if not api_key or not model:
-        return {
-            "status": "failed",
-            "reason": "OPENAI_API_KEY and OPENAI_MODEL must both be set",
-        }
-    client = OpenAI(api_key=api_key, timeout=timeout, max_retries=0)
+def _check_openrouter_auth(api_key: str, base_url: str, *, timeout: float) -> dict[str, Any] | None:
+    """Validate an OpenRouter key via its authenticated ``/key`` endpoint.
+
+    OpenRouter's ``/models`` endpoint is public, so listing models alone does
+    not prove that an API key is valid.
+    """
+
     try:
-        models = client.models.list()
-    except AuthenticationError as exc:
-        return {
-            "status": "failed",
-            "error_type": type(exc).__name__,
-            "error_code": _error_code(exc),
-            "http_status": getattr(exc, "status_code", None),
-            "message": "OpenAI credentials were rejected",
-        }
+        response = httpx.get(
+            f"{base_url.rstrip('/')}/key",
+            headers={"Authorization": f"Bearer {api_key}"},
+            timeout=timeout,
+        )
     except Exception as exc:
         return {
             "status": "error",
             "error_type": type(exc).__name__,
             "message": _safe_message(exc),
         }
+    if response.status_code in {401, 403}:
+        try:
+            payload = response.json()
+            error = payload.get("error", payload) if isinstance(payload, dict) else {}
+            error_code = error.get("code") if isinstance(error, dict) else None
+        except ValueError:
+            error_code = None
+        return {
+            "status": "failed",
+            "error_type": "AuthenticationError",
+            "error_code": error_code,
+            "http_status": response.status_code,
+            "message": "LLM credentials were rejected",
+        }
+    if response.status_code >= 400:
+        return {
+            "status": "error",
+            "error_type": "HTTPStatusError",
+            "http_status": response.status_code,
+            "message": "LLM key validation endpoint failed",
+        }
+    return None
+
+
+def check_provider(*, timeout: float = 12.0) -> dict[str, Any]:
+    config = resolve_provider_config()
+    api_key = config["api_key"] or ""
+    model = config["model"] or ""
+    base_url = config["base_url"]
+    provider_name = config["provider_name"] or "openai"
+    if not api_key or not model:
+        return {
+            "status": "failed",
+            "reason": "OPENROUTER_API_KEY (or OPENAI_API_KEY) and a model must be set",
+            "provider_name": provider_name,
+            "base_url": base_url,
+        }
+    if provider_name == "openrouter" or (base_url and "openrouter.ai" in base_url):
+        failure = _check_openrouter_auth(api_key, base_url or "", timeout=timeout)
+        if failure is not None:
+            return {
+                **failure,
+                "provider_name": provider_name,
+                "model": model,
+                "base_url": base_url,
+            }
+    client_kwargs: dict[str, Any] = {
+        "api_key": api_key,
+        "timeout": timeout,
+        "max_retries": 0,
+    }
+    if base_url:
+        client_kwargs["base_url"] = base_url
+    client = OpenAI(**client_kwargs)
+    try:
+        models = client.models.list()
+    except AuthenticationError as exc:
+        return {
+            "status": "failed",
+            "provider_name": provider_name,
+            "model": model,
+            "base_url": base_url,
+            "error_type": type(exc).__name__,
+            "error_code": _error_code(exc),
+            "http_status": getattr(exc, "status_code", None),
+            "message": "LLM credentials were rejected",
+        }
+    except Exception as exc:
+        return {
+            "status": "error",
+            "provider_name": provider_name,
+            "model": model,
+            "base_url": base_url,
+            "error_type": type(exc).__name__,
+            "message": _safe_message(exc),
+        }
     model_ids = [getattr(item, "id", None) for item in getattr(models, "data", [])]
+    # OpenRouter returns "vendor/model" slugs; direct OpenAI uses bare IDs.
     available = model in model_ids
     return {
         "status": "ok" if available else "failed",
+        "provider_name": provider_name,
         "model": model,
+        "base_url": base_url,
         "model_available": available,
         "reachable_models": len(model_ids),
     }
+
+
+check_openai = check_provider
 
 
 def check_langfuse() -> dict[str, Any]:
@@ -208,7 +286,7 @@ def main(argv: list[str] | None = None) -> int:
         "langfuse": check_langfuse(),
     }
     if not args.no_network:
-        report["openai"] = check_openai()
+        report["provider"] = check_provider()
     if args.probe:
         if report["inputs"]["status"] != "ok":
             report["probe"] = {"status": "skipped", "reason": "local CSV inputs unavailable"}
@@ -226,7 +304,7 @@ def main(argv: list[str] | None = None) -> int:
                 report["probe"] = {"status": "error", "message": _safe_message(exc)}
     failures = [
         key
-        for key in ("inputs", "openai")
+        for key in ("inputs", "provider")
         if key in report and report[key]["status"] not in {"ok"}
     ]
     if args.probe and report.get("probe", {}).get("status") != "ok":
@@ -241,4 +319,4 @@ if __name__ == "__main__":
     raise SystemExit(main())
 
 
-__all__ = ["check_inputs", "check_langfuse", "check_openai", "main", "probe_answer"]
+__all__ = ["check_inputs", "check_langfuse", "check_openai", "check_provider", "main", "probe_answer"]
